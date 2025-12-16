@@ -1,0 +1,112 @@
+import { useNavigate } from "react-router-dom";
+import { DollarSign, TrendingUp, Shield, Download, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import PrototypeBanner from "@/components/PrototypeBanner";
+import Header from "@/components/Header";
+import AIBadge from "@/components/AIBadge";
+import { rfpData } from "@/data/mockData";
+
+const Pricing = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      <PrototypeBanner />
+      <Header />
+      
+      <main className="flex-1 p-6 animate-fade-in">
+        <div className="max-w-6xl mx-auto space-y-6">
+          {/* Page Header */}
+          <div>
+            <h1 className="text-2xl font-semibold">Pricing & Bid Strategy</h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              {rfpData.client} — {rfpData.title}
+            </p>
+          </div>
+
+          {/* Pricing Card */}
+          <div className="section-card">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="font-semibold">Pricing Analysis</h2>
+              <AIBadge />
+            </div>
+            
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-muted/50 border border-border rounded-lg p-5">
+                <div className="flex items-center gap-2 text-muted-foreground mb-2">
+                  <DollarSign className="w-4 h-4" />
+                  <span className="text-sm font-medium">Estimated Costs (mock)</span>
+                </div>
+                <p className="text-3xl font-bold">₹{rfpData.pricing.estimated_cost_cr.toLocaleString()} Cr</p>
+              </div>
+
+              <div className="bg-muted/50 border border-border rounded-lg p-5">
+                <div className="flex items-center gap-2 text-muted-foreground mb-2">
+                  <TrendingUp className="w-4 h-4" />
+                  <span className="text-sm font-medium">Suggested Margin</span>
+                </div>
+                <p className="text-3xl font-bold">{rfpData.pricing.margin_pct}%</p>
+              </div>
+
+              <div className="bg-primary/10 border border-primary/20 rounded-lg p-5">
+                <div className="flex items-center gap-2 text-primary mb-2">
+                  <Shield className="w-4 h-4" />
+                  <span className="text-sm font-medium">Final Bid Price (mock)</span>
+                </div>
+                <p className="text-3xl font-bold text-primary">₹{rfpData.pricing.final_bid_cr.toLocaleString()} Cr</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Strategy Section */}
+          <div className="section-card">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-semibold">Strategy Recommendations (mock)</h2>
+              <AIBadge />
+            </div>
+            
+            <div className="space-y-3">
+              <div className="flex items-start gap-3 p-3 bg-muted/30 rounded-md">
+                <div className="w-6 h-6 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-success text-xs font-bold">1</span>
+                </div>
+                <div>
+                  <p className="font-medium">Competitive pricing</p>
+                  <p className="text-sm text-muted-foreground">Match industry median to remain competitive while maintaining healthy margins.</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 p-3 bg-muted/30 rounded-md">
+                <div className="w-6 h-6 rounded-full bg-warning/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-warning text-xs font-bold">2</span>
+                </div>
+                <div>
+                  <p className="font-medium">Risk buffer</p>
+                  <p className="text-sm text-muted-foreground">2% contingency for land acquisition delays and permit processing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap gap-3">
+            <Button variant="cta" onClick={() => navigate("/compliance")}>
+              <ShieldCheck className="w-4 h-4 mr-2" />
+              Run Compliance Check
+            </Button>
+            <Button variant="outline" disabled>
+              <Download className="w-4 h-4 mr-2" />
+              Download Pricing Sheet (mock)
+            </Button>
+          </div>
+        </div>
+      </main>
+
+      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
+        Prototype for demonstration only — not a working AI system.
+      </footer>
+    </div>
+  );
+};
+
+export default Pricing;
