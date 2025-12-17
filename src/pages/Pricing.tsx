@@ -1,9 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { DollarSign, TrendingUp, Shield, Download, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PrototypeBanner from "@/components/PrototypeBanner";
 import Header from "@/components/Header";
-import AIBadge from "@/components/AIBadge";
 import { rfpData } from "@/data/mockData";
 
 const Pricing = () => {
@@ -11,7 +9,6 @@ const Pricing = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       <Header />
       
       <main className="flex-1 p-6 animate-fade-in">
@@ -28,14 +25,13 @@ const Pricing = () => {
           <div className="section-card">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-semibold">Pricing Analysis</h2>
-              <AIBadge />
             </div>
             
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-muted/50 border border-border rounded-lg p-5">
                 <div className="flex items-center gap-2 text-muted-foreground mb-2">
                   <DollarSign className="w-4 h-4" />
-                  <span className="text-sm font-medium">Estimated Costs (mock)</span>
+                  <span className="text-sm font-medium">Estimated Costs</span>
                 </div>
                 <p className="text-3xl font-bold">₹{rfpData.pricing.estimated_cost_cr.toLocaleString()} Cr</p>
               </div>
@@ -51,7 +47,7 @@ const Pricing = () => {
               <div className="bg-primary/10 border border-primary/20 rounded-lg p-5">
                 <div className="flex items-center gap-2 text-primary mb-2">
                   <Shield className="w-4 h-4" />
-                  <span className="text-sm font-medium">Final Bid Price (mock)</span>
+                  <span className="text-sm font-medium">Final Bid Price</span>
                 </div>
                 <p className="text-3xl font-bold text-primary">₹{rfpData.pricing.final_bid_cr.toLocaleString()} Cr</p>
               </div>
@@ -61,8 +57,7 @@ const Pricing = () => {
           {/* Strategy Section */}
           <div className="section-card">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold">Strategy Recommendations (mock)</h2>
-              <AIBadge />
+              <h2 className="font-semibold">Strategy Recommendations</h2>
             </div>
             
             <div className="space-y-3">
@@ -96,7 +91,7 @@ const Pricing = () => {
             </Button>
             <Button variant="outline" disabled>
               <Download className="w-4 h-4 mr-2" />
-              Download Pricing Sheet (mock)
+              Download Pricing Sheet
             </Button>
           </div>
         </div>

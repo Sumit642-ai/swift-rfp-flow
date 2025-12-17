@@ -1,5 +1,4 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, Cell, Legend } from "recharts";
-import PrototypeBanner from "@/components/PrototypeBanner";
 import Header from "@/components/Header";
 import { analyticsData } from "@/data/mockData";
 
@@ -21,12 +20,11 @@ const Analytics = () => {
     { metric: "Team hours per RFP (manual)", value: analyticsData.roi.teamHoursManual.toString() },
     { metric: "Team hours per RFP (RIFTO)", value: analyticsData.roi.teamHoursRifto.toString() },
     { metric: "Hourly blended cost", value: `₹${analyticsData.roi.hourlyBlendedCost.toLocaleString()}` },
-    { metric: "Annual saving (mock)", value: analyticsData.roi.annualSaving },
+    { metric: "Annual saving", value: analyticsData.roi.annualSaving },
   ];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       <Header />
       
       <main className="flex-1 p-6 animate-fade-in">
@@ -75,7 +73,7 @@ const Analytics = () => {
                   </ResponsiveContainer>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2 text-center">
-                  ~{analyticsData.responseTime.reduction} typical reduction (mock)
+                  ~{analyticsData.responseTime.reduction} typical reduction
                 </p>
               </div>
 
@@ -136,7 +134,7 @@ const Analytics = () => {
                   </ResponsiveContainer>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2 text-center">
-                  +12% uplift over 6 months (mock)
+                  +12% uplift over 6 months
                 </p>
               </div>
             </div>

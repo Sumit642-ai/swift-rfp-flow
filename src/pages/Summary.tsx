@@ -1,9 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { FileText, AlertTriangle, Package, Wrench, DollarSign, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PrototypeBanner from "@/components/PrototypeBanner";
 import Header from "@/components/Header";
-import AIBadge from "@/components/AIBadge";
 import { rfpData } from "@/data/mockData";
 
 const Summary = () => {
@@ -11,7 +9,6 @@ const Summary = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       <Header />
       
       <main className="flex-1 p-6 animate-fade-in">
@@ -44,8 +41,7 @@ const Summary = () => {
             {/* AI Summary */}
             <div className="lg:col-span-2 section-card">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-semibold">AI Summary (mock)</h2>
-                <AIBadge />
+                <h2 className="font-semibold">AI Summary</h2>
               </div>
               
               <div className="space-y-4">

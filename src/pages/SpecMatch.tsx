@@ -1,9 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Check, AlertTriangle, ArrowLeft, DollarSign, ShieldCheck, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PrototypeBanner from "@/components/PrototypeBanner";
 import Header from "@/components/Header";
-import AIBadge from "@/components/AIBadge";
 import { rfpData } from "@/data/mockData";
 
 const SpecMatch = () => {
@@ -17,7 +15,6 @@ const SpecMatch = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       <Header />
       
       <main className="flex-1 p-6 animate-fade-in">
@@ -34,7 +31,6 @@ const SpecMatch = () => {
           <div className="section-card p-0 overflow-hidden">
             <div className="p-4 border-b border-border bg-muted/30 flex items-center justify-between">
               <h2 className="font-medium">Requirements Analysis</h2>
-              <AIBadge />
             </div>
             <div className="overflow-x-auto">
               <table className="data-table">
@@ -76,8 +72,7 @@ const SpecMatch = () => {
           {/* AI Notes */}
           <div className="section-card">
             <div className="flex items-center justify-between mb-3">
-              <h2 className="font-medium">AI Notes (mock)</h2>
-              <AIBadge />
+              <h2 className="font-medium">AI Notes</h2>
             </div>
             <div className="bg-muted/50 border border-border rounded-md p-4">
               <p className="text-sm text-foreground">

@@ -2,9 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FileText, Download, Send, CheckCircle, ChevronDown, ChevronRight, BarChart3, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PrototypeBanner from "@/components/PrototypeBanner";
 import Header from "@/components/Header";
-import AIBadge from "@/components/AIBadge";
 import { rfpData } from "@/data/mockData";
 
 const Proposal = () => {
@@ -19,11 +17,10 @@ const Proposal = () => {
     { id: "compliance", label: "Compliance Annexure" },
   ];
 
-  const executiveSummary = `RIFTO (mock) proposes the upgrade of 50 km of 220kV transmission lines including supply of 10mm copper cable, installation and on-site testing. Estimated bid: ₹3,584 Cr. Key outstanding: safety affidavit (see Compliance).`;
+  const executiveSummary = `RIFTO proposes the upgrade of 50 km of 220kV transmission lines including supply of 10mm copper cable, installation and on-site testing. Estimated bid: ₹3,584 Cr. Key outstanding: safety affidavit (see Compliance).`;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       <Header />
       
       <main className="flex-1 p-6 animate-fade-in">
@@ -68,7 +65,6 @@ const Proposal = () => {
                 <h2 className="font-semibold">
                   {sections.find(s => s.id === expandedSection)?.label}
                 </h2>
-                <AIBadge />
               </div>
               
               <div className="bg-muted/30 border border-border rounded-lg p-6 min-h-[200px]">
@@ -76,13 +72,13 @@ const Proposal = () => {
                   <p className="text-foreground leading-relaxed">{executiveSummary}</p>
                 )}
                 {expandedSection === "technical" && (
-                  <p className="text-muted-foreground italic">Technical response content would appear here (mock data not provided for this section).</p>
+                  <p className="text-muted-foreground italic">Technical response content would appear here.</p>
                 )}
                 {expandedSection === "pricing" && (
-                  <p className="text-muted-foreground italic">Pricing sheet content would appear here (mock data not provided for this section).</p>
+                  <p className="text-muted-foreground italic">Pricing sheet content would appear here.</p>
                 )}
                 {expandedSection === "compliance" && (
-                  <p className="text-muted-foreground italic">Compliance annexure content would appear here (mock data not provided for this section).</p>
+                  <p className="text-muted-foreground italic">Compliance annexure content would appear here.</p>
                 )}
               </div>
 
@@ -90,7 +86,7 @@ const Proposal = () => {
               <div className="flex flex-wrap gap-3 mt-6 pt-6 border-t border-border">
                 <Button variant="outline" disabled>
                   <Download className="w-4 h-4 mr-2" />
-                  Download PDF (mock)
+                  Download PDF
                 </Button>
                 <Button variant="outline" disabled>
                   <Send className="w-4 h-4 mr-2" />
@@ -109,7 +105,7 @@ const Proposal = () => {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <h3 className="font-medium">Submit feedback</h3>
-                <p className="text-sm text-muted-foreground">Record outcome after submission (mock)</p>
+                <p className="text-sm text-muted-foreground">Record outcome after submission</p>
               </div>
               <div className="flex gap-2">
                 <Button

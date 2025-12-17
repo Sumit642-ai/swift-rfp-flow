@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Upload, Search, FileText, Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PrototypeBanner from "@/components/PrototypeBanner";
 import Header from "@/components/Header";
 import { rfpList } from "@/data/mockData";
 
@@ -23,7 +22,6 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       <Header />
       
       <main className="flex-1 p-6 animate-fade-in">
@@ -43,7 +41,7 @@ const Dashboard = () => {
               </Button>
               <Button variant="outline" disabled>
                 <Search className="w-4 h-4 mr-2" />
-                Scan public portals (mock)
+                Scan public portals
               </Button>
             </div>
           </div>

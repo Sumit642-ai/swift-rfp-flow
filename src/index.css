@@ -114,10 +114,6 @@
 }
 
 @layer components {
-  .ai-badge {
-    @apply inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-mono bg-muted text-muted-foreground rounded border border-border-subtle;
-  }
-
   .kpi-card {
     @apply bg-card border border-border rounded-md p-4 shadow-sm;
   }
@@ -136,10 +132,6 @@
 
   .section-card {
     @apply bg-card border border-border rounded-lg p-6 shadow-sm;
-  }
-
-  .prototype-banner {
-    @apply bg-muted border-b border-border px-4 py-2 text-xs font-mono text-muted-foreground text-center;
   }
 }
 

@@ -1,9 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Check, X, Upload, FileText, AlertTriangle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import PrototypeBanner from "@/components/PrototypeBanner";
 import Header from "@/components/Header";
-import AIBadge from "@/components/AIBadge";
 import { rfpData } from "@/data/mockData";
 
 const Compliance = () => {
@@ -18,7 +16,6 @@ const Compliance = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       <Header />
       
       <main className="flex-1 p-6 animate-fade-in">
@@ -35,7 +32,6 @@ const Compliance = () => {
           <div className="section-card">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-semibold">Document Verification</h2>
-              <AIBadge />
             </div>
             
             <div className="space-y-3">
@@ -77,7 +73,7 @@ const Compliance = () => {
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2 px-3 py-2 bg-warning/10 border border-warning/20 rounded-lg">
                   <AlertTriangle className="w-4 h-4 text-warning" />
-                  <span className="text-sm font-medium text-warning">Risk Level: MEDIUM (mock)</span>
+                  <span className="text-sm font-medium text-warning">Risk Level: MEDIUM</span>
                 </div>
               </div>
             </div>

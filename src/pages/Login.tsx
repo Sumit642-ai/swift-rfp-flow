@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { Building2, Shield, Zap, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import PrototypeBanner from "@/components/PrototypeBanner";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -10,12 +9,11 @@ const Login = () => {
   const kpis = [
     { label: "Active RFPs", value: "5", icon: Building2 },
     { label: "Deadlines this week", value: "3", icon: Clock },
-    { label: "Avg response time", value: "48 hrs", subtitle: "(mock)", icon: Zap },
+    { label: "Avg response time", value: "48 hrs", subtitle: "", icon: Zap },
   ];
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <PrototypeBanner />
       
       <main className="flex-1 flex items-center justify-center p-6">
         <div className="w-full max-w-5xl grid md:grid-cols-2 gap-12 items-center animate-fade-in">
@@ -24,7 +22,7 @@ const Login = () => {
             <div className="mb-8">
               <h1 className="text-3xl font-bold mb-2">RIFTO</h1>
               <p className="text-muted-foreground text-sm">
-                RFP Automation — Prototype (mock)
+                RFP Automation
               </p>
             </div>
 
@@ -56,7 +54,7 @@ const Login = () => {
             </div>
 
             <p className="text-xs text-muted-foreground mt-6 pt-4 border-t border-border">
-              Demo mode uses hard-coded mock data. All "AI" outputs are mock.
+              Demo mode uses hard-coded mock data.
             </p>
           </div>
 
