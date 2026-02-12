@@ -1,0 +1,23 @@
+# RIFTO Backend Requirements
+# Compatible with Python 3.14+
+# All packages have pre-built wheels (no compilation required)
+
+# Core Framework
+fastapi>=0.128.0
+uvicorn>=0.40.0
+pydantic>=2.12.0
+python-multipart>=0.0.6
+
+# Web & HTTP
+httpx>=0.25.0
+requests>=2.32.0
+beautifulsoup4>=4.12.0
+
+# PDF Processing
+pdfplumber>=0.11.0
+
+# AI/LLM
+google-generativeai>=0.3.0
+
+# Utilities
+python-dotenv>=1.0.0

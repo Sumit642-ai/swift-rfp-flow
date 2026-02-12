@@ -39,7 +39,10 @@ const Dashboard = () => {
                 <Upload className="w-4 h-4 mr-2" />
                 Upload RFP
               </Button>
-              <Button variant="outline" disabled>
+              <Button 
+                variant="default"
+                onClick={() => navigate("/rfp-discovery")}
+              >
                 <Search className="w-4 h-4 mr-2" />
                 Scan public portals
               </Button>
