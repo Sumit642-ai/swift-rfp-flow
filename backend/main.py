@@ -7,7 +7,12 @@ app = FastAPI(title="RIFTO API", version="1.0.0")
 # CORS configuration for React frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000", "http://localhost:8080"],  # Vite, npm dev, and common dev ports
+    allow_origins=[
+        "https://rifto.vercel.app",
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://localhost:8080"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

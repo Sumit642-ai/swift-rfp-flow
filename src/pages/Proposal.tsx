@@ -4,6 +4,7 @@ import { FileText, Download, Send, CheckCircle, ChevronDown, ChevronRight, BarCh
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData } from "@/data/mockData";
+import { downloadProposalPdf } from "@/lib/proposalPdf";
 
 const Proposal = () => {
   const navigate = useNavigate();
@@ -84,7 +85,17 @@ const Proposal = () => {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-3 mt-6 pt-6 border-t border-border">
-                <Button variant="outline" disabled>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    downloadProposalPdf({
+                      clientName: rfpData.client,
+                      rfpTitle: rfpData.title,
+                      rfpRefNo: rfpData.id,
+                      bidderName: "Your Company",
+                    })
+                  }
+                >
                   <Download className="w-4 h-4 mr-2" />
                   Download PDF
                 </Button>
