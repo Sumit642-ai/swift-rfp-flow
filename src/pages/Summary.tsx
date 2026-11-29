@@ -51,7 +51,7 @@ const Summary = () => {
                   {state?.rfp.sector || rfpData.sector}
                 </span>
                 <div className="text-sm text-muted-foreground">
-                  <span className="font-medium text-foreground">{state?.analysis?.expected_cost || `₹${rfpData.value_inr_cr.toLocaleString()} Cr`}</span>
+                  <span className="font-medium text-foreground">{state?.analysis?.expected_cost || `₹${rfpData.value_inr_cr} Cr`}</span>
                   <span className="mx-2">•</span>
                   <span>Due: {state?.analysis?.deadline || rfpData.deadline}</span>
                 </div>
@@ -153,7 +153,7 @@ const Summary = () => {
       </main>
 
       <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        {state?.timestamp ? "Analysis powered by Google Gemini" : "Prototype for demonstration only — not a working AI system."}
+        {state?.timestamp ? "Analysis powered by Google Gemini" : "Prototype: live tender scraping; analysis steps show sample outputs."}
       </footer>
     </div>
   );

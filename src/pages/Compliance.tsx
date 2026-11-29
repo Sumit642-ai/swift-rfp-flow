@@ -10,7 +10,7 @@ const Compliance = () => {
   const complianceItems = [
     { label: "EMD Document", status: rfpData.compliance.EMD, icon: Check },
     { label: "GST Certificate", status: rfpData.compliance.GST, icon: Check },
-    { label: "Safety Affidavit", status: rfpData.compliance.SafetyAffidavit, icon: X, action: "Upload" },
+    { label: "Type-Test Report (CPRI/ERDA)", status: rfpData.compliance.TypeTestReport, icon: X, action: "Upload" },
     { label: "Bank Guarantee", status: rfpData.compliance.BankGuarantee, icon: Check },
   ];
 
@@ -94,7 +94,7 @@ const Compliance = () => {
       </main>
 
       <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype for demonstration only — not a working AI system.
+        Prototype: live tender scraping; analysis steps show sample outputs.
       </footer>
     </div>
   );

@@ -2,10 +2,11 @@ import { useNavigate } from "react-router-dom";
 import { DollarSign, TrendingUp, Shield, Download, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
-import { rfpData } from "@/data/mockData";
+import { rfpData, formatCr } from "@/data/mockData";
 
 const Pricing = () => {
   const navigate = useNavigate();
+  const { pricing } = rfpData;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -33,7 +34,7 @@ const Pricing = () => {
                   <DollarSign className="w-4 h-4" />
                   <span className="text-sm font-medium">Estimated Costs</span>
                 </div>
-                <p className="text-3xl font-bold">₹{rfpData.pricing.estimated_cost_cr.toLocaleString()} Cr</p>
+                <p className="text-3xl font-bold">{formatCr(pricing.estimated_cost_cr)}</p>
               </div>
 
               <div className="bg-muted/50 border border-border rounded-lg p-5">
@@ -41,7 +42,7 @@ const Pricing = () => {
                   <TrendingUp className="w-4 h-4" />
                   <span className="text-sm font-medium">Suggested Margin</span>
                 </div>
-                <p className="text-3xl font-bold">{rfpData.pricing.margin_pct}%</p>
+                <p className="text-3xl font-bold">{pricing.margin_pct}%</p>
               </div>
 
               <div className="bg-primary/10 border border-primary/20 rounded-lg p-5">
@@ -49,9 +50,16 @@ const Pricing = () => {
                   <Shield className="w-4 h-4" />
                   <span className="text-sm font-medium">Final Bid Price</span>
                 </div>
-                <p className="text-3xl font-bold text-primary">₹{rfpData.pricing.final_bid_cr.toLocaleString()} Cr</p>
+                <p className="text-3xl font-bold text-primary">{formatCr(pricing.final_bid_cr)}</p>
               </div>
             </div>
+
+            <p className="text-sm text-muted-foreground mt-4">
+              Final bid = Estimated cost × (1 + margin {pricing.margin_pct}% + risk buffer {pricing.risk_buffer_pct}%) = {formatCr(pricing.estimated_cost_cr)} × {(1 + (pricing.margin_pct + pricing.risk_buffer_pct) / 100).toFixed(2)}
+            </p>
+            <p className="text-sm font-medium mt-2">
+              Predicted L1 range (from past awards): {pricing.l1_range_label}
+            </p>
           </div>
 
           {/* Strategy Section */}
@@ -66,8 +74,8 @@ const Pricing = () => {
                   <span className="text-success text-xs font-bold">1</span>
                 </div>
                 <div>
-                  <p className="font-medium">Competitive pricing</p>
-                  <p className="text-sm text-muted-foreground">Match industry median to remain competitive while maintaining healthy margins.</p>
+                  <p className="font-medium">Position vs predicted L1</p>
+                  <p className="text-sm text-muted-foreground">{pricing.recommendation}</p>
                 </div>
               </div>
 
@@ -77,7 +85,7 @@ const Pricing = () => {
                 </div>
                 <div>
                   <p className="font-medium">Risk buffer</p>
-                  <p className="text-sm text-muted-foreground">2% contingency for land acquisition delays and permit processing.</p>
+                  <p className="text-sm text-muted-foreground">{pricing.risk_buffer_pct}% contingency for raw-material (CRGO/copper) price swings and delivery delays.</p>
                 </div>
               </div>
             </div>
@@ -98,7 +106,7 @@ const Pricing = () => {
       </main>
 
       <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype for demonstration only — not a working AI system.
+        Prototype: live tender scraping; analysis steps show sample outputs.
       </footer>
     </div>
   );

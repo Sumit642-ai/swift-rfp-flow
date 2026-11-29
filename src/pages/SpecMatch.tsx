@@ -8,9 +8,9 @@ const SpecMatch = () => {
   const navigate = useNavigate();
 
   const requirementsDisplay = [
-    { req: "10mm Copper Wire", match: "95%", status: "matched", icon: Check, notes: "SKU: CU-10-500" },
-    { req: "Earthing Standard", match: "60%", status: "review", icon: AlertTriangle, notes: "Missing certificate" },
-    { req: "On-site testing", match: "80%", status: "matched", icon: Check, notes: "Vendor: TestCo" },
+    { req: "11kV/433V 100 kVA oil-immersed transformer (IS 1180 Level-2)", match: "95%", status: "matched", icon: Check, notes: "SKU: DT-100-11" },
+    { req: "Valid CPRI/ERDA type-test report", match: "60%", status: "review", icon: AlertTriangle, notes: "Missing certificate" },
+    { req: "Site installation & testing", match: "80%", status: "matched", icon: Check, notes: "Vendor: TestCo" },
   ];
 
   return (
@@ -76,7 +76,7 @@ const SpecMatch = () => {
             </div>
             <div className="bg-muted/50 border border-border rounded-md p-4">
               <p className="text-sm text-foreground">
-                Gap in safety certification. Recommend engineer review.
+                Gap in type-test certification (CPRI/ERDA report). Recommend engineer review.
               </p>
             </div>
           </div>
@@ -100,7 +100,7 @@ const SpecMatch = () => {
       </main>
 
       <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype for demonstration only — not a working AI system.
+        Prototype: live tender scraping; analysis steps show sample outputs.
       </footer>
     </div>
   );

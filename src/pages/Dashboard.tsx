@@ -111,13 +111,13 @@ const Dashboard = () => {
 
           {/* Info Box */}
           <div className="bg-muted/50 border border-border rounded-md p-4 text-sm text-muted-foreground">
-            <strong>Demo note:</strong> Click "Analyze" on the first row (State Power Authority) to proceed through the prototype workflow.
+            <strong>Demo note:</strong> Click "Analyze" on the first row (State DISCOM — Distribution Division) to proceed through the prototype workflow.
           </div>
         </div>
       </main>
 
       <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype for demonstration only — not a working AI system.
+        Prototype: live tender scraping; analysis steps show sample outputs.
       </footer>
     </div>
   );

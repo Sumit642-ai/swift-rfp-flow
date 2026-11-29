@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { FileText, Download, Send, CheckCircle, ChevronDown, ChevronRight, BarChart3, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
-import { rfpData } from "@/data/mockData";
+import { rfpData, bidder, formatCr } from "@/data/mockData";
 import { downloadProposalPdf } from "@/lib/proposalPdf";
 
 const Proposal = () => {
@@ -18,7 +18,7 @@ const Proposal = () => {
     { id: "compliance", label: "Compliance Annexure" },
   ];
 
-  const executiveSummary = `RIFTO proposes the upgrade of 50 km of 220kV transmission lines including supply of 10mm copper cable, installation and on-site testing. Estimated bid: ₹3,584 Cr. Key outstanding: safety affidavit (see Compliance).`;
+  const executiveSummary = `${bidder.name} proposes the supply, installation and commissioning of 500 nos. 11kV/433V, 100 kVA oil-immersed distribution transformers (IS 1180 Level-2) with ACSR Dog conductor jumpers, including site testing. Bid price: ${formatCr(rfpData.pricing.final_bid_cr)}. Key outstanding: CPRI/ERDA type-test report (see Compliance).`;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -92,7 +92,8 @@ const Proposal = () => {
                       clientName: rfpData.client,
                       rfpTitle: rfpData.title,
                       rfpRefNo: rfpData.id,
-                      bidderName: "Your Company",
+                      bidderName: bidder.name,
+                      bidPrice: formatCr(rfpData.pricing.final_bid_cr),
                     })
                   }
                 >
@@ -150,7 +151,7 @@ const Proposal = () => {
       </main>
 
       <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype for demonstration only — not a working AI system.
+        Prototype: live tender scraping; analysis steps show sample outputs.
       </footer>
     </div>
   );
