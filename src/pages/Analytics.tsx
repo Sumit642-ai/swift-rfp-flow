@@ -19,7 +19,7 @@ const Analytics = () => {
     { metric: "Avg RFPs/year", value: analyticsData.roi.avgRfpsYear.toString() },
     { metric: "Team hours per RFP (manual)", value: analyticsData.roi.teamHoursManual.toString() },
     { metric: "Team hours per RFP (RIFTO)", value: analyticsData.roi.teamHoursRifto.toString() },
-    { metric: "Hourly blended cost", value: `₹${analyticsData.roi.hourlyBlendedCost.toLocaleString()}` },
+    { metric: "Hourly blended cost", value: `₹${analyticsData.roi.hourlyBlendedCost.toLocaleString("en-IN")}` },
     { metric: "Annual saving", value: analyticsData.roi.annualSaving },
   ];
 
@@ -172,7 +172,7 @@ const Analytics = () => {
       </main>
 
       <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype for demonstration only — not a working AI system.
+        Prototype: live tender scraping; analysis steps show sample outputs.
       </footer>
     </div>
   );

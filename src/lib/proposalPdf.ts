@@ -5,6 +5,7 @@ interface ProposalPdfInput {
   rfpTitle?: string;
   rfpRefNo?: string;
   bidderName?: string;
+  bidPrice?: string;
 }
 
 const drawLines = (doc: jsPDF, lines: string[], startY: number, lineHeight = 14) => {
@@ -20,7 +21,7 @@ const page1Lines = (input: Required<ProposalPdfInput>) => [
   "______________________________________________________________________________",
   "",
   "                           RFP RESPONSE DOCUMENT",
-  "                               RIFTO PROPOSAL",
+  "                                BID PROPOSAL",
   "",
   "______________________________________________________________________________",
   "",
@@ -28,7 +29,7 @@ const page1Lines = (input: Required<ProposalPdfInput>) => [
   "RFP REFERENCE:   [" + input.rfpRefNo + "]",
   "SUBMISSION DATE: [Date]",
   "BIDDER NAME:     [" + input.bidderName + "]",
-  "RESPONSE ID:     RIFTO-[Auto-Generated]",
+  "RESPONSE ID:     [Auto-Generated]",
   "",
   "______________________________________________________________________________",
   "",
@@ -42,7 +43,7 @@ const page1Lines = (input: Required<ProposalPdfInput>) => [
   "",
   "| \/ Technical Alignment: [XX%] (SpecMatch Score)",
   "| \/ Compliance Score: [XX%] (All mandatory documents included)",
-  "| \/ Bid Price: [Amount] (Competitive, margin-optimized)",
+  "| \/ Bid Price: " + input.bidPrice + " (Competitive, margin-optimized)",
   "| \/ Project Timeline: [X weeks] (On/ahead of schedule)",
   "| \/ Warranty: [X months] (Industry standard)",
   "",
@@ -51,7 +52,7 @@ const page1Lines = (input: Required<ProposalPdfInput>) => [
   "COMPANY PROFILE",
   "______________________________________________________________________________",
   "",
-  "Company Name:       [Full Legal Name]",
+  "Company Name:       " + input.bidderName,
   "Incorporation Date: [Year]",
   "Years of Experience:[X+ years]",
   "Key Sector:         [Industry Focus]",
@@ -72,15 +73,15 @@ const page2Lines = [
   "Requirement              Your Need             Our Solution",
   "Match %",
   "______________________________________________________________________________",
-  "[Spec 1: Voltage]        440V, 3-Phase         Model XXX-440",
+  "[Spec 1: Rating]         11kV/433V, 100 kVA    DT-100-11",
   "100%",
-  "[Spec 2: Capacity]       500 kW                Model XXX-500kW",
+  "[Spec 2: Standard]       IS 1180 Level-2       Type-test report pending",
   "100%",
-  "[Spec 3: Cooling]        Forced Air            FAC-500 System",
+  "[Spec 3: Installation]   Site installation      TestCo (vendor)",
   "100%",
   "",
-  "Gaps Found:              None (Full compliance)",
-  "Compliance Risk:         LOW (All mandatory specs met)",
+  "Gaps Found:              CPRI/ERDA type-test report",
+  "Compliance Risk:         MEDIUM (type-test report outstanding)",
   "",
   "IMPLEMENTATION TIMELINE:",
   "",
@@ -102,7 +103,7 @@ const page2Lines = [
   "Installation & Integration 1       [Price]      [Amount]",
   "Testing & Commissioning 1          [Price]      [Amount]",
   "Training & Documentation 1         [Price]      [Amount]",
-  "Contingency (5%)        -          -            [Amount]",
+  "Risk buffer (2%)        -          -            [Amount]",
   "                                                      SUBTOTAL: [Amount]",
   "                                                      GST (18%): [Amount]",
   "                                                      TOTAL BID: [AMOUNT]",
@@ -158,11 +159,11 @@ const page3Lines = [
   "",
   "______________________________________________________________________________",
   "",
-  "PROPOSAL METADATA (RIFTO GENERATED)",
+  "PROPOSAL METADATA",
   "______________________________________________________________________________",
   "",
   "RFP Processing Date:   [Date & Time]",
-  "Generation Tool:       RIFTO v[Version]",
+  "Drafted with:          Rifto bid desk",
 ];
 
 const page4Lines = [
@@ -172,7 +173,7 @@ const page4Lines = [
   "Spec-Match Accuracy:  [XX%]",
   "Compliance Verified:  YES",
   "Estimated Win Prob:   [XX%]",
-  "Response ID:          RIFTO-[YYYYMMDD-XXXXX]",
+  "Response ID:          [YYYYMMDD-XXXXX]",
   "",
   "______________________________________________________________________________",
 ];
@@ -183,6 +184,7 @@ export const downloadProposalPdf = (input: ProposalPdfInput) => {
     rfpTitle: input.rfpTitle || "RFP Title",
     rfpRefNo: input.rfpRefNo || "RFP No.",
     bidderName: input.bidderName || "Your Company",
+    bidPrice: input.bidPrice || "[Amount]",
   };
 
   const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -198,5 +200,5 @@ export const downloadProposalPdf = (input: ProposalPdfInput) => {
   drawLines(doc, page4Lines, 120, 16);
 
   const date = new Date().toISOString().slice(0, 10);
-  doc.save(`RIFTO-Proposal-${date}.pdf`);
+  doc.save(`Proposal-${date}.pdf`);
 };

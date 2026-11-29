@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import { loginKpis } from "@/data/mockData";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -19,9 +20,9 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const kpis = [
-    { label: "Active RFPs", value: "5", icon: Building2 },
-    { label: "Deadlines this week", value: "3", icon: Clock },
-    { label: "Avg response time", value: "48 hrs", subtitle: "", icon: Zap },
+    { label: "Active RFPs", value: String(loginKpis.activeRfps), icon: Building2 },
+    { label: "Deadlines this week", value: String(loginKpis.deadlinesThisWeek), icon: Clock },
+    { label: "Avg response time", value: loginKpis.avgResponseTime, subtitle: "", icon: Zap },
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
