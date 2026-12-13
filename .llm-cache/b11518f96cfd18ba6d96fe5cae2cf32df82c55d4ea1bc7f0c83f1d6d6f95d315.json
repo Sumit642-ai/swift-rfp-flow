@@ -1,0 +1,15 @@
+{
+  "tenderId": "SA202600226801",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:35.441Z",
+  "data": {
+    "relevance_score": 0.05,
+    "matched_keywords": [],
+    "reasons": [
+      "Building a navigation signal generation unit is specialised satellite-navigation electronics",
+      "No matching capability, and such jobs usually need past-experience certificates the company lacks"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

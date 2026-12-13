@@ -1,0 +1,15 @@
+{
+  "tenderId": "SA202600220901",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:36.152Z",
+  "data": {
+    "relevance_score": 0.05,
+    "matched_keywords": [],
+    "reasons": [
+      "GaN RF devices are RF semiconductors, unrelated to wires, cables or power distribution",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

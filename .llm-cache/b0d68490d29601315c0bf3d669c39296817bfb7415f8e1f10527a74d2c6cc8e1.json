@@ -1,0 +1,17 @@
+{
+  "tenderId": "IS202600122701",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:34.732Z",
+  "data": {
+    "relevance_score": 0.1,
+    "matched_keywords": [
+      "Electrical equipment"
+    ],
+    "reasons": [
+      "Active components for a CBSP card are semiconductor parts, outside the company's catalogue",
+      "Only a broad electrical-equipment overlap"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "tenderId": "SA202600165401",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:27.931Z",
+  "data": {
+    "relevance_score": 0.88,
+    "matched_keywords": [
+      "Wires & cables",
+      "Aerospace interconnect",
+      "hook-up wire",
+      "twisted pair",
+      "PTFE wire"
+    ],
+    "reasons": [
+      "Space-qualified DC wires sit squarely in the company's wires & cables and aerospace interconnect lines",
+      "Twisted-pair and single-core hook-up wire match listed keywords; flight-model (FM) grade qualification must be confirmed against the tender's attached specification",
+      "Buyer is SAC Ahmedabad, inside the Gujarat service area",
+      "MSE registration and held documents fit a supply tender; local-content class still to be declared"
+    ],
+    "bid_or_skip": "bid"
+  }
+}

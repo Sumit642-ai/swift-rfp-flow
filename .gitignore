@@ -27,3 +27,4 @@ dist-ssr
 .llm-cache/*.tmp
 .env*.local
 .vercel
+.llm-cache/pending/

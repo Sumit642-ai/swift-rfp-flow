@@ -1,0 +1,15 @@
+{
+  "tenderId": "IS202600143801",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:26.411Z",
+  "data": {
+    "relevance_score": 0.02,
+    "matched_keywords": [],
+    "reasons": [
+      "CAD/CAM software licences for CNC milling are outside the company's electrical, wire and cable lines",
+      "No sector or keyword in the profile covers software or machine-tool tooling"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

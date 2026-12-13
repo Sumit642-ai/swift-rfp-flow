@@ -27,6 +27,8 @@ export function errorResponse(err: unknown): Response {
   if (err instanceof HttpError) return json(body(err.code, err.message), err.status);
   if (err instanceof LlmError) {
     console.error("[api] LLM error:", err.message);
+    // Manual seeding mode (never in production): hand the prompt back so it can be answered by hand.
+    if (err.details.pending) return json({ ...body("llm_manual_pending", err.message), pending: err.details.pending }, 409);
     const apiDown = err.message.startsWith("Claude API error");
     return json(
       body(

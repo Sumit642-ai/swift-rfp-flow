@@ -193,9 +193,15 @@ const LivePricing = () => {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Button variant="cta" onClick={() => navigate("/compliance")}>
+        <Button
+          variant="cta"
+          onClick={() => {
+            set((p) => ({ ...p, confirmed: true }));
+            navigate("/compliance");
+          }}
+        >
           <ShieldCheck className="w-4 h-4 mr-2" />
-          Run Compliance Check
+          Continue to compliance
         </Button>
       </div>
     </LiveShell>

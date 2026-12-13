@@ -10,6 +10,7 @@
  */
 import { readFileSync } from "node:fs";
 import { parseCatalogCsv } from "../src/live/csv.ts";
+import { SAMPLE_PROFILE } from "../shared/sampleProfile.ts";
 
 const base = (process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : "http://localhost:5173").replace(/\/$/, "");
 const uploadIdx = process.argv.indexOf("--upload");
@@ -17,15 +18,7 @@ const uploadPath = uploadIdx > 0 ? process.argv[uploadIdx + 1] : null;
 const PREFERRED_TENDER = "SA202600165401"; // ISRO SAC "Space qualified DC wires"; falls back to the first live tender
 
 const catalog = parseCatalogCsv(readFileSync(new URL("../public/sample-sku-catalog.csv", import.meta.url), "utf8")).skus;
-const profile = {
-  company_name: "Shakti Power Systems Pvt Ltd",
-  sectors: ["Electrical equipment", "Wires & cables", "Power distribution", "Aerospace interconnect"],
-  keywords: ["PTFE wire", "hook-up wire", "twisted pair", "coaxial cable", "transformer", "switchgear", "LED lighting"],
-  locations: ["Gujarat", "Maharashtra", "Karnataka", "Pan-India"],
-  turnover_band: "₹5–25 Cr",
-  is_mse: true,
-  docs: { gst: true, pan: true, emd: true, bank_guarantee: true, iso: true, mse_udyam: true, past_experience: false },
-};
+const profile = SAMPLE_PROFILE;
 
 let failed = false;
 async function step<T>(name: string, fn: () => Promise<T>): Promise<T> {

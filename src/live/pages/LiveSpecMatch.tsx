@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { AlertTriangle, Check, DollarSign, FileSpreadsheet, FileText, RefreshCw, ShieldCheck, X } from "lucide-react";
+import { AlertTriangle, Check, DollarSign, FileSpreadsheet, FileText, RefreshCw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SpecMatch } from "../../../shared/schemas";
 import { apiPost } from "../api";
@@ -164,11 +164,7 @@ const LiveSpecMatch = () => {
       <div className="flex flex-wrap gap-3">
         <Button variant="cta" onClick={() => navigate("/pricing")} disabled={!sm}>
           <DollarSign className="w-4 h-4 mr-2" />
-          Send to Pricing
-        </Button>
-        <Button variant="outline" onClick={() => navigate("/compliance")}>
-          <ShieldCheck className="w-4 h-4 mr-2" />
-          Send to Compliance
+          Continue to pricing
         </Button>
         <Button variant="outline" onClick={() => navigate("/summary")}>
           <FileText className="w-4 h-4 mr-2" />

@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  AlertTriangle, Ban, ClipboardList, DollarSign, FileText, FileWarning, Hash, ListChecks, MapPin, Package, ScanLine, ShieldCheck, Wrench,
+  AlertTriangle, Ban, ClipboardList, DollarSign, FileText, FileWarning, Hash, ListChecks, MapPin, Package, ScanLine, Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCurrentWorkspace } from "../store";
@@ -144,19 +144,11 @@ const LiveSummary = () => {
         </div>
 
         <div className="section-card h-fit">
-          <h2 className="font-semibold mb-4">Quick Actions</h2>
+          <h2 className="font-semibold mb-4">Next step</h2>
           <div className="space-y-3">
             <Button variant="cta" className="w-full justify-start" onClick={() => navigate("/spec-match")}>
               <Wrench className="w-4 h-4 mr-2" />
-              Spec-Match
-            </Button>
-            <Button variant="outline" className="w-full justify-start" onClick={() => navigate("/pricing")}>
-              <DollarSign className="w-4 h-4 mr-2" />
-              Pricing
-            </Button>
-            <Button variant="outline" className="w-full justify-start" onClick={() => navigate("/compliance")}>
-              <ShieldCheck className="w-4 h-4 mr-2" />
-              Compliance
+              Continue to spec-match
             </Button>
           </div>
           {a.disqualification_clauses.length > 0 && (

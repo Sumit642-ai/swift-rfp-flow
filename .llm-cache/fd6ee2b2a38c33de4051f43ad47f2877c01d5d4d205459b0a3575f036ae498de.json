@@ -1,0 +1,15 @@
+{
+  "tenderId": "SA202600246601",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:41.779Z",
+  "data": {
+    "relevance_score": 0.04,
+    "matched_keywords": [],
+    "reasons": [
+      "A 3D time-of-flight LiDAR is an optical sensor, unrelated to electrical distribution or cable",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tenderId": "SA202600143801",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:37.579Z",
+  "data": {
+    "relevance_score": 0.03,
+    "matched_keywords": [],
+    "reasons": [
+      "Tungsten furnace furniture is refractory metalwork, unrelated to electrical products",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

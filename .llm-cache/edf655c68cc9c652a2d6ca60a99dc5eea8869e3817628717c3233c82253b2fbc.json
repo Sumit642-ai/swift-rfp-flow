@@ -1,0 +1,86 @@
+{
+  "tenderId": "SA202600165401",
+  "step": "analysis-v1",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:34:56.735Z",
+  "data": {
+    "title": "Space qualified DC wires",
+    "issuing_authority": "Space Applications Centre (SAC), Department of Space, Government of India, Ahmedabad (Purchase entity: CPUR)",
+    "tender_reference": "SAC/CPUR/SA202600165401 dated 11-12-2026",
+    "summary": "Two-part public tender from ISRO's Space Applications Centre, Ahmedabad, for four flight-model (FM) grade 26 AWG space-qualified DC wires: twisted pair, 3-core, and ordinary single-core in red and khaki. Bids are evaluated item-wise on the lowest offer, and only Class-I and Class-II Local Suppliers under the Make in India Order (rev. 19.07.2024) may bid. Delivery is FOR SAC Stores, Ahmedabad within 3 months of the purchase order, with a one-year warranty and 3% performance security. Detailed technical and R&QA specifications are in separate attachments that are not part of this document.",
+    "scope_items": [
+      "Supply of WIRE: FM GRADE 26 AWG TP DC WIRE",
+      "Supply of WIRE: FM GRADE 26 AWG 3 CORE DC WIRE",
+      "Supply of WIRE: FM GRADE 26 AWG O (ORDINARY): RED",
+      "Supply of WIRE: FM GRADE 26 AWG O (ORDINARY): KHAKI",
+      "Delivery FOR SAC Stores, Ahmedabad within 03 months from receipt of Purchase Order",
+      "Warranty for 01 year from receipt and acceptance at SAC; to-and-fro freight for warranty repair or replacement borne by the supplier",
+      "Test certificates and warranty certificates to accompany supplies (GTC 5(g), 20(b))"
+    ],
+    "technical_specs": [
+      "Item 1: Flight-model (FM) grade 26 AWG twisted-pair (TP) DC wire, space qualified, as per the attached Technical Specifications",
+      "Item 2: FM grade 26 AWG 3-core DC wire, space qualified, as per the attached Technical Specifications",
+      "Item 3: FM grade 26 AWG ordinary (single-core) wire, red, as per the attached Technical Specifications",
+      "Item 4: FM grade 26 AWG ordinary (single-core) wire, khaki, as per the attached Technical Specifications",
+      "All items: compliance to the attached R&QA (reliability and quality assurance) requirements, with a point-wise compliance table",
+      "Make/model number of the offered wire, technical literature and catalogues to be furnished with the offer (GTC 5(e), 5(g))"
+    ],
+    "quantities": [
+      {
+        "item": "WIRE: FM GRADE 26 AWG TP DC WIRE",
+        "quantity": 7500,
+        "unit": "m",
+        "as_written": "7500.0 - 9999.0 m; 10000.0 - 12500.0 m"
+      },
+      {
+        "item": "WIRE: FM GRADE 26 AWG 3 CORE DC WIRE",
+        "quantity": 250,
+        "unit": "m",
+        "as_written": "250.0 - 499.0 m; 500.0 - 750.0 m"
+      },
+      {
+        "item": "WIRE: FM GRADE 26 AWG O (ORDINARY): RED",
+        "quantity": 2500,
+        "unit": "m",
+        "as_written": "2500.0 - 4999.0 m; 5000.0 - 7500.0 m"
+      },
+      {
+        "item": "WIRE: FM GRADE 26 AWG O (ORDINARY): KHAKI",
+        "quantity": 2500,
+        "unit": "m",
+        "as_written": "2500.0 - 4999.0 m; 5000.0 - 7500.0 m"
+      }
+    ],
+    "delivery_location": "FOR SAC Stores (Central Stores), Space Applications Centre, Ambawadi Vistar PO, Ahmedabad",
+    "deadline": "2027-01-08",
+    "emd_amount": null,
+    "estimated_value": null,
+    "required_documents": [
+      "R&QA details",
+      "Compliance table to Technical Specifications and R&QA Requirements",
+      "Technical details, literature and catalogues of the offered items, with make/model",
+      "Land border sharing (LBS) compliance certificate",
+      "Make in India (MII) certificate declaring percentage of local content with break-up and place of value addition, without price details",
+      "Declaration of country of origin of the quoted products",
+      "GeM seller ID",
+      "Authorisation certificate from the OEM/principal, if bidding as an Indian agent (GTC 8(b))",
+      "Valid registration certificate for any purchase preference claimed, e.g. MSE (GTC 3(i))",
+      "Performance Security of 3% of PO value within 15 days of award (successful bidder)"
+    ],
+    "eligibility_criteria": [
+      "Only Class-I Local Suppliers (local content ≥50%) and Class-II Local Suppliers (local content ≥20% and <50%) may participate, per Public Procurement (Preference to Make in India) Order 2017, revision dated 19.07.2024",
+      "Bidders from a country sharing a land border with India are eligible only if registered with the Competent Authority under Order (Public Procurement No.3) dated 23.07.2020 (GTC 2)",
+      "Either the Indian agent or the principal/OEM may bid for an item, not both; an agent may not represent two principals for the same item (GTC 8(d), 8(e))",
+      "Offer validity: Part-1 120 days and Part-2 90 days from price bid opening (GTC 4)"
+    ],
+    "disqualification_clauses": [
+      "Any price included in the Part-1 techno-commercial bid leads to rejection (GTC 5(b))",
+      "Quoting 'NIL' charges makes the bid unresponsive (GTC 3(g))",
+      "A false Make in India local-content declaration may lead to rejection (C.2 item 12)",
+      "Not providing the land border sharing certificate may lead to rejection (C.2 item 11)",
+      "Non-compliance with tender terms and conditions, or prices not viable for the scope, may lead to rejection (GTC 3(m))",
+      "Conditional discounts are not considered in evaluation (GTC 3(h))",
+      "Non-submission of Performance Security cancels the purchase order (GTC 16(b))"
+    ]
+  }
+}

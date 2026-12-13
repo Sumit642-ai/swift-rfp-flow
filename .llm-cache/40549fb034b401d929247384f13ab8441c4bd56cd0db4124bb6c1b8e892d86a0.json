@@ -1,0 +1,19 @@
+{
+  "tenderId": "SA202600187801",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:29.453Z",
+  "data": {
+    "relevance_score": 0.52,
+    "matched_keywords": [
+      "coaxial cable",
+      "Aerospace interconnect"
+    ],
+    "reasons": [
+      "SMA and Super SMA coaxial savers are RF connector adapters, adjacent to the company's coaxial cable line",
+      "The profile lists coaxial cable but not precision RF connectors, so sourcing or a manufacturing partner would be needed",
+      "Buyer is SAC Ahmedabad, inside the Gujarat service area"
+    ],
+    "bid_or_skip": "bid"
+  }
+}

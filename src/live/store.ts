@@ -37,6 +37,8 @@ export interface PricingState {
   margin_pct: number;
   risk_buffer_pct: number;
   known_l1: number | null;
+  /** Set when the user accepts the price and moves on to compliance. */
+  confirmed?: boolean;
 }
 
 export interface Workspace {
@@ -169,4 +171,31 @@ export function daysUntil(isoDate: string | null): number | null {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   return Math.round((d.getTime() - today.getTime()) / 86_400_000);
+}
+
+// ---------------------------------------------------------------------------
+// Step order. Live mode is strictly sequential: a step opens only when the one
+// before it is done for the current tender.
+// ---------------------------------------------------------------------------
+
+export const LIVE_STEPS = [
+  { path: "/rfp-discovery", label: "Discovery", todo: "Pick a tender in Discovery and analyse it." },
+  { path: "/summary", label: "Summary", todo: "Review the tender summary." },
+  { path: "/spec-match", label: "Spec-match", todo: "Run spec-match against your catalog." },
+  { path: "/pricing", label: "Pricing", todo: "Review the price and click Continue to compliance." },
+  { path: "/compliance", label: "Compliance", todo: "Run the compliance check." },
+  { path: "/proposal", label: "Proposal", todo: "" },
+] as const;
+
+/** Index of the furthest step the user may open for this workspace. */
+export function unlockedStep(ws: Workspace | null | undefined): number {
+  if (!ws?.analysis) return 0;
+  if (!ws.specMatch) return 2;
+  if (!ws.pricing?.confirmed) return 3;
+  if (!ws.compliance) return 4;
+  return 5;
+}
+
+export function stepIndex(pathname: string): number {
+  return LIVE_STEPS.findIndex((s) => s.path === pathname.replace(/\/+$/, ""));
 }

@@ -1,0 +1,15 @@
+{
+  "tenderId": "SA202600249801",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:39.948Z",
+  "data": {
+    "relevance_score": 0.03,
+    "matched_keywords": [],
+    "reasons": [
+      "Computer workstations for a software development project are IT hardware, outside the company's products",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

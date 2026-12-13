@@ -1,15 +1,22 @@
 import { useCallback, useRef, useState, type ComponentType, type ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
-import { AlertTriangle, Building2, Loader2, RefreshCw, Search } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { AlertTriangle, Building2, Loader2, Lock, RefreshCw, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import AppFooter from "@/components/AppFooter";
-import { useAppMode } from "./store";
+import { LIVE_STEPS, stepIndex, unlockedStep, useAppMode, useCurrentWorkspace } from "./store";
 import { errorMessage } from "./api";
 
 /** Route a page to its Live implementation when Live mode is on; Demo stays untouched. */
 export function withLiveMode(Demo: ComponentType, Live: ComponentType): ComponentType {
-  const Wrapped = () => (useAppMode() === "live" ? <Live /> : <Demo />);
+  const Wrapped = () =>
+    useAppMode() === "live" ? (
+      <LiveStepGate>
+        <Live />
+      </LiveStepGate>
+    ) : (
+      <Demo />
+    );
   Wrapped.displayName = `WithLiveMode(${Demo.displayName ?? Demo.name})`;
   return Wrapped;
 }
@@ -119,4 +126,32 @@ export function useAsyncStep<A extends unknown[]>(fn: (...args: A) => Promise<vo
     [fn],
   );
   return { ...state, run };
+}
+
+/** Blocks a workflow step until the steps before it are done (Live mode only). */
+function LiveStepGate({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const ws = useCurrentWorkspace();
+  const idx = stepIndex(pathname);
+  const open = unlockedStep(ws);
+  if (idx <= open) return <>{children}</>;
+
+  const next = LIVE_STEPS[open];
+  return (
+    <LiveShell>
+      <div className="section-card max-w-xl mx-auto text-center py-10">
+        <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
+          <Lock className="w-5 h-5 text-muted-foreground" />
+        </div>
+        <h1 className="text-2xl font-semibold">{LIVE_STEPS[idx].label} is locked</h1>
+        <p className="text-muted-foreground mt-2">
+          Steps open in order. Next up: <b className="text-foreground">{next.label}</b>. {next.todo}
+        </p>
+        <Button variant="cta" className="mt-6" onClick={() => navigate(next.path)}>
+          Go to {next.label}
+        </Button>
+      </div>
+    </LiveShell>
+  );
 }

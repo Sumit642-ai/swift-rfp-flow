@@ -1,0 +1,145 @@
+{
+  "tenderId": "SA202600165401",
+  "step": "compliance:2e5951a12d2f4bd9",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:40:54.046Z",
+  "data": {
+    "items": [
+      {
+        "item": "R&QA details",
+        "kind": "document",
+        "status": "unclear",
+        "matched_company_doc": null,
+        "note": "The profile lists ISO certification, but tender-specific R&QA details must be prepared against SAC's attached R&QA requirement."
+      },
+      {
+        "item": "Compliance table to Technical Specifications and R&QA Requirements",
+        "kind": "document",
+        "status": "unclear",
+        "matched_company_doc": null,
+        "note": "Needs a point-wise response to the attached specification, which is not in the tender PDF; FM-grade qualification is unconfirmed."
+      },
+      {
+        "item": "Technical details, literature and catalogues of the offered items, with make/model",
+        "kind": "document",
+        "status": "unclear",
+        "matched_company_doc": null,
+        "note": "The SKU catalog lists specs, but the profile does not mention datasheets or literature for the WR-PT26 series."
+      },
+      {
+        "item": "Land border sharing (LBS) compliance certificate",
+        "kind": "document",
+        "status": "present",
+        "matched_company_doc": null,
+        "note": "A self-declaration the bidder signs; an Indian company with no land-border ownership can issue it."
+      },
+      {
+        "item": "Make in India (MII) certificate declaring percentage of local content with break-up and place of value addition, without price details",
+        "kind": "document",
+        "status": "unclear",
+        "matched_company_doc": null,
+        "note": "A declaration the bidder signs, but it needs the actual local-content percentage and its break-up, which the profile does not state."
+      },
+      {
+        "item": "Declaration of country of origin of the quoted products",
+        "kind": "document",
+        "status": "present",
+        "matched_company_doc": null,
+        "note": "A declaration the bidder can sign."
+      },
+      {
+        "item": "GeM seller ID",
+        "kind": "document",
+        "status": "unclear",
+        "matched_company_doc": null,
+        "note": "The profile does not say whether the company is registered on GeM."
+      },
+      {
+        "item": "Authorisation certificate from the OEM/principal, if bidding as an Indian agent (GTC 8(b))",
+        "kind": "document",
+        "status": "unclear",
+        "matched_company_doc": null,
+        "note": "Needed only if the company bids as an agent; the profile does not say whether it manufactures the wire itself."
+      },
+      {
+        "item": "Valid registration certificate for any purchase preference claimed, e.g. MSE (GTC 3(i))",
+        "kind": "document",
+        "status": "present",
+        "matched_company_doc": "MSE / Udyam certificate",
+        "note": "The company is MSE registered and holds a Udyam certificate."
+      },
+      {
+        "item": "Performance Security of 3% of PO value within 15 days of award (successful bidder)",
+        "kind": "document",
+        "status": "present",
+        "matched_company_doc": "Bank guarantee",
+        "note": "The company has bank guarantee capability, which is an accepted form."
+      },
+      {
+        "item": "Only Class-I Local Suppliers (local content ≥50%) and Class-II Local Suppliers (local content ≥20% and <50%) may participate, per Public Procurement (Preference to Make in India) Order 2017, revision dated 19.07.2024",
+        "kind": "eligibility",
+        "status": "unclear",
+        "matched_company_doc": null,
+        "note": "The profile does not state local content for the offered wire. This is a hard eligibility gate; if the wire is imported and only traded, the company may not qualify."
+      },
+      {
+        "item": "Bidders from a country sharing a land border with India are eligible only if registered with the Competent Authority under Order (Public Procurement No.3) dated 23.07.2020 (GTC 2)",
+        "kind": "eligibility",
+        "status": "present",
+        "matched_company_doc": null,
+        "note": "The company is Indian; this is covered by the signed LBS declaration, assuming no land-border beneficial ownership."
+      },
+      {
+        "item": "Either the Indian agent or the principal/OEM may bid for an item, not both; an agent may not represent two principals for the same item (GTC 8(d), 8(e))",
+        "kind": "eligibility",
+        "status": "present",
+        "matched_company_doc": null,
+        "note": "A bidding rule the company can comply with by bidding once per item."
+      },
+      {
+        "item": "Offer validity: Part-1 120 days and Part-2 90 days from price bid opening (GTC 4)",
+        "kind": "eligibility",
+        "status": "present",
+        "matched_company_doc": null,
+        "note": "An undertaking the bidder signs."
+      }
+    ],
+    "disqualification_flags": [
+      {
+        "clause": "Any price included in the Part-1 techno-commercial bid leads to rejection (GTC 5(b))",
+        "applies": "no",
+        "note": "Avoidable: keep all prices out of the technical bid, including the MII certificate."
+      },
+      {
+        "clause": "Quoting 'NIL' charges makes the bid unresponsive (GTC 3(g))",
+        "applies": "no",
+        "note": "Avoidable by quoting every item and charge."
+      },
+      {
+        "clause": "A false Make in India local-content declaration may lead to rejection (C.2 item 12)",
+        "applies": "unclear",
+        "note": "Local content is not in the profile; the declared percentage must be backed by real value addition in India."
+      },
+      {
+        "clause": "Not providing the land border sharing certificate may lead to rejection (C.2 item 11)",
+        "applies": "no",
+        "note": "The company can sign and enclose the LBS certificate."
+      },
+      {
+        "clause": "Non-compliance with tender terms and conditions, or prices not viable for the scope, may lead to rejection (GTC 3(m))",
+        "applies": "unclear",
+        "note": "Depends on confirming FM-grade qualification and sourcing khaki wire; unconfirmed specs risk technical non-compliance."
+      },
+      {
+        "clause": "Conditional discounts are not considered in evaluation (GTC 3(h))",
+        "applies": "no",
+        "note": "Quote firm prices without conditional discounts."
+      },
+      {
+        "clause": "Non-submission of Performance Security cancels the purchase order (GTC 16(b))",
+        "applies": "no",
+        "note": "The company has bank guarantee capability for the 3% security."
+      }
+    ]
+  }
+}

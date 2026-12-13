@@ -1,0 +1,15 @@
+{
+  "tenderId": "IS202600136001",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:36.876Z",
+  "data": {
+    "relevance_score": 0.05,
+    "matched_keywords": [],
+    "reasons": [
+      "IEPE accelerometers are vibration sensors, outside the company's product lines",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

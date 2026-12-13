@@ -37,6 +37,8 @@ export interface LlmErrorDetails {
   step: string;
   attempts: number;
   lastIssue?: string;
+  /** Manual mode only: the request awaiting a hand-written answer. */
+  pending?: unknown;
 }
 
 export class LlmError extends Error {
@@ -149,6 +151,18 @@ export async function generateJson<T>(opts: GenerateJsonOptions<T>): Promise<T> 
   if (useCache && !refresh) {
     const hit = await readCache(key, schema);
     if (hit !== null) return hit;
+  }
+
+  if (process.env.LLM_PROVIDER === "manual" && process.env.VERCEL_ENV !== "production") {
+    // Local seeding mode: a human (or an agent) answers the prompt by hand. The request is saved to
+    // .llm-cache/pending/<key>.json; write the answer as <key>.json in .llm-cache and call again.
+    const pending = { key, tenderId, step, system: system ?? null, prompt, json_schema: z.toJSONSchema(schema) };
+    if (!process.env.VERCEL) {
+      const pendingDir = path.join(SEED_DIR, "pending");
+      await fs.mkdir(pendingDir, { recursive: true });
+      await fs.writeFile(path.join(pendingDir, `${key}.json`), JSON.stringify(pending, null, 2), "utf8");
+    }
+    throw new LlmError(`Manual mode: answer pending for ${tenderId}/${step} (${key})`, { tenderId, step, attempts: 0, pending });
   }
 
   const model = getModel();

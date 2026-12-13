@@ -1,0 +1,15 @@
+{
+  "tenderId": "IS202600139001",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:27.138Z",
+  "data": {
+    "relevance_score": 0.08,
+    "matched_keywords": [],
+    "reasons": [
+      "A 1666 clamp band is a mechanical launch-vehicle separation part, not electrical equipment or cable",
+      "The profile lists no precision mechanical fabrication capability"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

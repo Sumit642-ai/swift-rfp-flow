@@ -1,0 +1,15 @@
+{
+  "tenderId": "SA202600254201",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:32.521Z",
+  "data": {
+    "relevance_score": 0.08,
+    "matched_keywords": [],
+    "reasons": [
+      "An S-band power amplifier is RF electronics, not electrical power equipment",
+      "The word 'power' here refers to RF output, not power distribution"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

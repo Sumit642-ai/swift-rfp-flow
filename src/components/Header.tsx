@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import { Lock, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NavLink } from "@/components/NavLink";
 import ModeToggle from "@/components/ModeToggle";
 import Logo from "@/components/Logo";
+import { LIVE_STEPS, stepIndex, unlockedStep, useAppMode, useCurrentWorkspace } from "@/live/store";
 
 export const WORKFLOW_NAV = [
   { to: "/rfp-discovery", label: "Discovery" },
@@ -25,6 +26,22 @@ const linkBase = "rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors
 
 const Header = () => {
   const [open, setOpen] = useState(false);
+  const mode = useAppMode();
+  const ws = useCurrentWorkspace();
+  const reach = unlockedStep(ws);
+  /** In Live mode, a step is locked until the one before it is done. */
+  const lockedReason = (to: string): string | null => {
+    if (mode !== "live") return null;
+    const i = stepIndex(to);
+    return i > reach ? `Finish ${LIVE_STEPS[reach].label} first` : null;
+  };
+  const locked = (label: string, reason: string, className: string, key: string) => (
+    <span key={key} role="link" aria-disabled="true" title={reason} className={`${className} inline-flex items-center gap-1.5 cursor-not-allowed opacity-45`}>
+      <Lock className="w-3 h-3" aria-hidden="true" />
+      {label}
+      <span className="sr-only"> (locked: {reason})</span>
+    </span>
+  );
 
   return (
     <header className="sticky top-0 z-40 h-14 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
@@ -32,7 +49,10 @@ const Header = () => {
         <Logo to="/dashboard" />
 
         <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5">
-          {[...ACCOUNT_NAV.slice(0, 1), ...WORKFLOW_NAV, ...ACCOUNT_NAV.slice(1)].map((item) => (
+          {[...ACCOUNT_NAV.slice(0, 1), ...WORKFLOW_NAV, ...ACCOUNT_NAV.slice(1)].map((item) => {
+            const reason = lockedReason(item.to);
+            if (reason) return locked(item.label, reason, `${linkBase} text-muted-foreground`, item.to);
+            return (
             <NavLink
               key={item.to}
               to={item.to}
@@ -41,7 +61,8 @@ const Header = () => {
             >
               {item.label}
             </NavLink>
-          ))}
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -62,14 +83,21 @@ const Header = () => {
                 <div>
                   <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Bid workflow</p>
                   <ol className="space-y-0.5">
-                    {WORKFLOW_NAV.map((item, i) => (
+                    {WORKFLOW_NAV.map((item, i) => {
+                      const reason = lockedReason(item.to);
+                      return (
                       <li key={item.to}>
+                        {reason ? (
+                          locked(`${i + 1}  ${item.label}`, reason, `${linkBase} flex px-3 py-2.5 text-base`, item.to)
+                        ) : (
                         <NavLink to={item.to} className={`${linkBase} flex items-center gap-3 px-3 py-2.5 text-base hover:bg-muted`} activeClassName="bg-muted text-primary">
                           <span className="font-mono text-xs text-muted-foreground w-4">{i + 1}</span>
                           {item.label}
                         </NavLink>
+                        )}
                       </li>
-                    ))}
+                      );
+                    })}
                   </ol>
                 </div>
                 <div className="space-y-0.5 border-t border-border pt-4">

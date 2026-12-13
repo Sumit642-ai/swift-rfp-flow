@@ -1,0 +1,15 @@
+{
+  "tenderId": "VS202600372201",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:30.933Z",
+  "data": {
+    "relevance_score": 0.08,
+    "matched_keywords": [],
+    "reasons": [
+      "A low-noise amplifier is RF semiconductor electronics, outside wires, cables and power distribution",
+      "No matching capability in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

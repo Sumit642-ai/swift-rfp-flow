@@ -1,0 +1,15 @@
+{
+  "tenderId": "IS202600139501",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:30.215Z",
+  "data": {
+    "relevance_score": 0.05,
+    "matched_keywords": [],
+    "reasons": [
+      "A deaeration vacuum chamber is process and vacuum equipment, unrelated to the company's electrical lines",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

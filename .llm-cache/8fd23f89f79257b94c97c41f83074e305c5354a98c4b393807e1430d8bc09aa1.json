@@ -1,0 +1,15 @@
+{
+  "tenderId": "SH202600164901",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:34.041Z",
+  "data": {
+    "relevance_score": 0.02,
+    "matched_keywords": [],
+    "reasons": [
+      "Re-filling HFC227ea fire-suppression gas cylinders is a gas service, unrelated to the company's products",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

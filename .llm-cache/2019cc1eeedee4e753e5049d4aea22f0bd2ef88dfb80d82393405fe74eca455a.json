@@ -1,0 +1,65 @@
+{
+  "tenderId": "SA202600165401",
+  "step": "spec-match:c6b50e9a20ce68ab",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:40:13.550Z",
+  "data": {
+    "rows": [
+      {
+        "requirement": "Item 1: Flight-model (FM) grade 26 AWG twisted-pair (TP) DC wire, space qualified, as per the attached Technical Specifications",
+        "matched_sku": "WR-PT26-TP-WH",
+        "match_percent": 75,
+        "status": "partial",
+        "note": "26 AWG silver-plated copper, PTFE, 2-core twisted pair, -65 to +200 °C, MIL-W-16878/4 all fit. FM-grade space qualification is not stated in the catalog; confirm against the attached Technical Specifications.",
+        "quantity": 7500,
+        "unit": "m"
+      },
+      {
+        "requirement": "Item 2: FM grade 26 AWG 3-core DC wire, space qualified, as per the attached Technical Specifications",
+        "matched_sku": "WR-PT26-3C-WH",
+        "match_percent": 70,
+        "status": "partial",
+        "note": "26 AWG PTFE 3-core matches gauge and core count. The SKU is twisted and FM-grade qualification is not stated; confirm both against the attached specification.",
+        "quantity": 250,
+        "unit": "m"
+      },
+      {
+        "requirement": "Item 3: FM grade 26 AWG ordinary (single-core) wire, red, as per the attached Technical Specifications",
+        "matched_sku": "WR-PT26-RD",
+        "match_percent": 80,
+        "status": "partial",
+        "note": "26 AWG single-core, red, PTFE, MIL-W-16878/4 match. Only FM-grade space qualification remains unconfirmed.",
+        "quantity": 2500,
+        "unit": "m"
+      },
+      {
+        "requirement": "Item 4: FM grade 26 AWG ordinary (single-core) wire, khaki, as per the attached Technical Specifications",
+        "matched_sku": null,
+        "match_percent": 0,
+        "status": "missing",
+        "note": "No khaki wire in the catalog. WR-PT26-RD and WR-PT26-BK have the same construction in red and black only; khaki would need sourcing.",
+        "quantity": 2500,
+        "unit": "m"
+      },
+      {
+        "requirement": "All items: compliance to the attached R&QA (reliability and quality assurance) requirements, with a point-wise compliance table",
+        "matched_sku": null,
+        "match_percent": 0,
+        "status": "missing",
+        "note": "A documentation requirement, not a product. The catalog holds no R&QA data, so a point-wise compliance table must be prepared from the attached R&QA document.",
+        "quantity": null,
+        "unit": null
+      },
+      {
+        "requirement": "Make/model number of the offered wire, technical literature and catalogues to be furnished with the offer (GTC 5(e), 5(g))",
+        "matched_sku": null,
+        "match_percent": 0,
+        "status": "missing",
+        "note": "A documentation requirement. Prepare make/model and datasheets for the WR-PT26 series; the catalog lists specs but no literature.",
+        "quantity": null,
+        "unit": null
+      }
+    ],
+    "notes": "The WR-PT26 PTFE series covers three of four items by construction, but none is confirmed as flight-model space qualified. That is the deciding gap and needs the attached Technical Specifications. Khaki wire (item 4, 2,500 m) is not stocked, and the R&QA compliance table and datasheets still need to be prepared."
+  }
+}

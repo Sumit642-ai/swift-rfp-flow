@@ -1,0 +1,15 @@
+{
+  "tenderId": "IS202600113601",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:39.082Z",
+  "data": {
+    "relevance_score": 0.04,
+    "matched_keywords": [],
+    "reasons": [
+      "Cryogenic globe control valves are fluid-handling hardware, unrelated to the company's lines",
+      "No matching sector or keyword in the profile"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

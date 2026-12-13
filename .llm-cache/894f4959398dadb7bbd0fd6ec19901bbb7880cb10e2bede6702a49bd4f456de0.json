@@ -1,0 +1,17 @@
+{
+  "tenderId": "IS202600076001",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:33.265Z",
+  "data": {
+    "relevance_score": 0.12,
+    "matched_keywords": [
+      "Electrical equipment"
+    ],
+    "reasons": [
+      "A turnkey thermal-cycling shroud facility is mainly thermal and vacuum engineering",
+      "Electrical work is a small part; turnkey design and commissioning usually needs past-experience certificates the company lacks"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

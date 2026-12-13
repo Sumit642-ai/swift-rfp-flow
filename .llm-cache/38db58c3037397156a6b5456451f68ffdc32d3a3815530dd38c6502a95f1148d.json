@@ -1,0 +1,17 @@
+{
+  "tenderId": "TR202600030801",
+  "step": "relevance:ac0ae181cce78533",
+  "model": "manual:claude-code",
+  "createdAt": "2026-12-13T09:39:28.710Z",
+  "data": {
+    "relevance_score": 0.15,
+    "matched_keywords": [
+      "Aerospace interconnect"
+    ],
+    "reasons": [
+      "Extended C-band frequency converters are active RF electronics, not cables or power equipment",
+      "Only a loose link through RF interconnects used around such converters"
+    ],
+    "bid_or_skip": "skip"
+  }
+}

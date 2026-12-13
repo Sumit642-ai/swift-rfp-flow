@@ -25,7 +25,7 @@ const LISTING = [
 const ITEMS = [
   { n: 1, text: "WIRE: FM GRADE 26 AWG TP DC WIRE", qty: "7500–9999 m", sku: "WR-PT26-TP-WH", state: "partial", note: "confirm FM grade" },
   { n: 2, text: "WIRE: FM GRADE 26 AWG 3 CORE DC WIRE", qty: "250–499 m", sku: "WR-PT26-3C-WH", state: "partial", note: "confirm FM grade" },
-  { n: 3, text: "WIRE: FM GRADE 26 AWG O (ORDINARY): RED", qty: "2500–4999 m", sku: "WR-PT26-RD", state: "matched", note: "red, 26 AWG" },
+  { n: 3, text: "WIRE: FM GRADE 26 AWG O (ORDINARY): RED", qty: "2500–4999 m", sku: "WR-PT26-RD", state: "partial", note: "confirm FM grade" },
   { n: 4, text: "WIRE: FM GRADE 26 AWG O (ORDINARY): KHAKI", qty: "2500–4999 m", sku: null, state: "missing", note: "no khaki in catalog" },
 ] as const;
 
@@ -234,7 +234,7 @@ export default function TenderScene({ step, reduced }: { step: number; reduced: 
                       ← {it.sku ?? "no SKU"}
                     </p>
                     <p className="text-[1.8cqw] leading-tight text-ink/55">
-                      {it.state === "matched" ? "match" : it.state === "partial" ? "partial" : "gap"} · {it.note}
+                      {it.state === "partial" ? "partial" : "gap"} · {it.note}
                     </p>
                   </div>
                 ))}

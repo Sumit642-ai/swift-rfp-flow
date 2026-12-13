@@ -11,6 +11,7 @@ import { COMPANY_DOCS, TURNOVER_BANDS, type CompanyProfile } from "../../../shar
 import { getState, update } from "../store";
 import { parseCatalogCsv } from "../csv";
 import { LiveShell } from "../ui";
+import { SAMPLE_CATALOG_FILE, SAMPLE_PROFILE } from "../../../shared/sampleProfile";
 
 const splitList = (s: string) =>
   s
@@ -83,6 +84,29 @@ const LiveCompanyProfile = () => {
     toast({ title: "Profile saved", description: "Relevance scores will be recalculated on your next scan." });
   };
 
+  const loadSample = async () => {
+    try {
+      const res = await fetch(`/${SAMPLE_CATALOG_FILE}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const { skus } = parseCatalogCsv(await res.text());
+      const profile: CompanyProfile = { ...SAMPLE_PROFILE, catalog: skus, catalog_filename: SAMPLE_CATALOG_FILE };
+      setName(profile.company_name);
+      setSectors(profile.sectors.join(", "));
+      setKeywords(profile.keywords.join(", "));
+      setLocations(profile.locations.join(", "));
+      setTurnover(profile.turnover_band);
+      setIsMse(profile.is_mse);
+      setDocs(profile.docs);
+      setCatalog(skus);
+      setCatalogFile(SAMPLE_CATALOG_FILE);
+      setCsvErrors([]);
+      update((s) => ({ ...s, profile, scan: s.scan ? { ...s.scan, relevance: {} } : s.scan }));
+      toast({ title: "Sample company loaded and saved", description: `${profile.company_name} with ${skus.length} SKUs. Go to Discovery to scan tenders.` });
+    } catch (err) {
+      toast({ variant: "destructive", title: "Couldn't load the sample", description: (err as Error).message });
+    }
+  };
+
   return (
     <LiveShell>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -93,7 +117,8 @@ const LiveCompanyProfile = () => {
           </h1>
           <p className="text-sm text-muted-foreground mt-1">Used to score tenders, match specs, check compliance and draft proposals. Stored in this browser.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
+          <Button variant="outline" onClick={loadSample}>Load sample company</Button>
           <Button variant="outline" onClick={() => navigate("/rfp-discovery")}>Go to Discovery</Button>
           <Button variant="cta" onClick={save}>
             <Save className="w-4 h-4 mr-2" />
