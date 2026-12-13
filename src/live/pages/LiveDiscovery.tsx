@@ -20,7 +20,7 @@ function relevanceLabel(score: number): "High" | "Medium" | "Low" {
 }
 const labelStyle = {
   High: "bg-green-100 text-green-800 border-green-200",
-  Medium: "bg-yellow-100 text-yellow-800 border-yellow-200",
+  Medium: "bg-warning/10 text-warning border-warning/20",
   Low: "bg-gray-100 text-gray-600 border-gray-200",
 };
 
@@ -304,7 +304,7 @@ const LiveDiscovery = () => {
                             size="sm"
                             onClick={() => analyzeScraped(t)}
                             disabled={!!analyzing}
-                            className="gap-2 font-medium bg-[#EAB308] text-black hover:bg-[#CA8A04]"
+                            className="gap-2 font-medium"
                           >
                             {analyzing?.id === t.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ExternalLink className="w-3.5 h-3.5" />}
                             Analyze
@@ -325,7 +325,7 @@ const LiveDiscovery = () => {
           {(
             [
               ["High", "text-green-600"],
-              ["Medium", "text-yellow-600"],
+              ["Medium", "text-warning"],
               ["Low", "text-gray-600"],
             ] as const
           ).map(([k, cls]) => (

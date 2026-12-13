@@ -2,8 +2,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense, type ReactNode } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Index from "./pages/Index";
 const Login = lazy(() => import("./pages/Login"));
 const SignUp = lazy(() => import("./pages/SignUp"));
@@ -18,8 +18,15 @@ const Proposal = lazy(() => import("./pages/Proposal"));
 const Analytics = lazy(() => import("./pages/Analytics"));
 import NotFound from "./pages/NotFound";
 import RouteMeta from "./components/RouteMeta";
+import PageErrorBoundary from "./components/PageErrorBoundary";
 
 const queryClient = new QueryClient();
+
+/** Resets the error boundary whenever the route changes. */
+const RouteBoundary = ({ children }: { children: ReactNode }) => {
+  const { pathname } = useLocation();
+  return <PageErrorBoundary key={pathname}>{children}</PageErrorBoundary>;
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -28,6 +35,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <RouteMeta />
+        <RouteBoundary>
         <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Index />} />
@@ -46,6 +54,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
+        </RouteBoundary>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

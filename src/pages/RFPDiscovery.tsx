@@ -117,7 +117,7 @@ const DemoRFPDiscovery = () => {
     if (label === "High") {
       return "bg-green-100 text-green-800 border-green-200";
     } else if (label === "Medium") {
-      return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      return "bg-warning/10 text-warning border-warning/20";
     } else {
       return "bg-gray-100 text-gray-600 border-gray-200";
     }
@@ -276,16 +276,6 @@ const DemoRFPDiscovery = () => {
                             size="sm"
                             onClick={() => handleAnalyze(rfp)}
                             className="gap-2 font-medium"
-                            style={{ 
-                              backgroundColor: '#EAB308',
-                              color: '#000',
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.backgroundColor = '#CA8A04';
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.backgroundColor = '#EAB308';
-                            }}
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             Analyze
@@ -313,7 +303,7 @@ const DemoRFPDiscovery = () => {
             </Card>
             <Card className="border-gray-200">
               <CardContent className="pt-6">
-                <div className="text-2xl font-bold text-yellow-600">
+                <div className="text-2xl font-bold text-warning">
                   {rfpData.filter(r => r.relevance_label === "Medium").length}
                 </div>
                 <p className="text-sm text-muted-foreground">Medium Relevance</p>
