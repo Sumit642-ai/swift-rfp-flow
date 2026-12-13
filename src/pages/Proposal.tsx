@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FileText, Download, Send, CheckCircle, ChevronDown, ChevronRight, BarChart3, ThumbsUp, ThumbsDown } from "lucide-react";
+import { FileText, Download, ChevronDown, ChevronRight, BarChart3, ThumbsUp, ThumbsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData, bidder, formatCr } from "@/data/mockData";
 import { downloadProposalPdf } from "@/lib/proposalPdf";
+import { withLiveMode } from "@/live/ui";
+import LiveProposal from "@/live/pages/LiveProposal";
+import AppFooter from "@/components/AppFooter";
 
-const Proposal = () => {
+const DemoProposal = () => {
   const navigate = useNavigate();
   const [expandedSection, setExpandedSection] = useState("executive");
   const [feedback, setFeedback] = useState<"won" | "lost" | null>(null);
@@ -24,7 +27,7 @@ const Proposal = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -62,7 +65,7 @@ const Proposal = () => {
 
             {/* Preview Area */}
             <div className="lg:col-span-2 section-card">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="font-semibold">
                   {sections.find(s => s.id === expandedSection)?.label}
                 </h2>
@@ -99,14 +102,6 @@ const Proposal = () => {
                 >
                   <Download className="w-4 h-4 mr-2" />
                   Download PDF
-                </Button>
-                <Button variant="outline" disabled>
-                  <Send className="w-4 h-4 mr-2" />
-                  Send for Review
-                </Button>
-                <Button variant="cta" disabled>
-                  <CheckCircle className="w-4 h-4 mr-2" />
-                  Mark as Ready to Submit
                 </Button>
               </div>
             </div>
@@ -150,11 +145,9 @@ const Proposal = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Proposal;
+export default withLiveMode(DemoProposal, LiveProposal);

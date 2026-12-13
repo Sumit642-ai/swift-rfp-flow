@@ -2,20 +2,22 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import Login from "./pages/Login";
-import SignUp from "./pages/SignUp";
-import CompanyProfile from "./pages/CompanyProfile";
-import Dashboard from "./pages/Dashboard";
-import RFPDiscovery from "./pages/RFPDiscovery";
-import Summary from "./pages/Summary";
-import SpecMatch from "./pages/SpecMatch";
-import Pricing from "./pages/Pricing";
-import Compliance from "./pages/Compliance";
-import Proposal from "./pages/Proposal";
-import Analytics from "./pages/Analytics";
+const Login = lazy(() => import("./pages/Login"));
+const SignUp = lazy(() => import("./pages/SignUp"));
+const CompanyProfile = lazy(() => import("./pages/CompanyProfile"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const RFPDiscovery = lazy(() => import("./pages/RFPDiscovery"));
+const Summary = lazy(() => import("./pages/Summary"));
+const SpecMatch = lazy(() => import("./pages/SpecMatch"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Compliance = lazy(() => import("./pages/Compliance"));
+const Proposal = lazy(() => import("./pages/Proposal"));
+const Analytics = lazy(() => import("./pages/Analytics"));
 import NotFound from "./pages/NotFound";
+import RouteMeta from "./components/RouteMeta";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +27,8 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <RouteMeta />
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/login" element={<Login />} />
@@ -41,6 +45,7 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

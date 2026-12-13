@@ -6,6 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
+import { withLiveMode } from "@/live/ui";
+import LiveDiscovery from "@/live/pages/LiveDiscovery";
 
 interface RFPData {
   id: string;
@@ -17,7 +19,7 @@ interface RFPData {
   relevance_label: "High" | "Medium" | "Low";
 }
 
-const RFPDiscovery = () => {
+const DemoRFPDiscovery = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [rfpData, setRfpData] = useState<RFPData[]>([]);
@@ -53,8 +55,8 @@ const RFPDiscovery = () => {
 
   const handleUploadRFP = () => {
     toast({
-      title: "Upload RFP",
-      description: "File upload functionality coming soon",
+      title: "Upload works in Live mode",
+      description: "Switch to Live in the header, then upload a tender PDF to have it read and analysed.",
     });
   };
 
@@ -134,20 +136,20 @@ const RFPDiscovery = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="container mx-auto px-6 py-8 max-w-7xl">
+      <main className="container mx-auto py-6 sm:py-8 max-w-7xl min-w-0">
         {/* Page Header */}
         <div className="mb-8">
-          <div className="flex justify-between items-start mb-6">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6">
             <div>
               <h1 className="text-3xl font-bold tracking-tight mb-2">
-                RFP Discovery & Upload
+                Discover tenders
               </h1>
               <p className="text-muted-foreground">
                 Upload new RFPs or scan public procurement portals
               </p>
             </div>
             
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button 
                 variant="outline" 
                 onClick={handleUploadRFP}
@@ -332,4 +334,4 @@ const RFPDiscovery = () => {
   );
 };
 
-export default RFPDiscovery;
+export default withLiveMode(DemoRFPDiscovery, LiveDiscovery);

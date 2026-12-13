@@ -3,8 +3,11 @@ import { Upload, Search, FileText, Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpList } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveDashboard from "@/live/pages/LiveDashboard";
+import AppFooter from "@/components/AppFooter";
 
-const Dashboard = () => {
+const DemoDashboard = () => {
   const navigate = useNavigate();
 
   const getRelevanceStyle = (label: string) => {
@@ -24,18 +27,18 @@ const Dashboard = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-semibold">RFP Discovery & Upload</h1>
+              <h1 className="text-2xl font-semibold">Bid desk</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 Upload new RFPs or scan public procurement portals
               </p>
             </div>
-            <div className="flex gap-3">
-              <Button variant="outline" disabled>
+            <div className="flex flex-wrap gap-3">
+              <Button variant="outline" onClick={() => navigate("/rfp-discovery")}>
                 <Upload className="w-4 h-4 mr-2" />
                 Upload RFP
               </Button>
@@ -116,11 +119,9 @@ const Dashboard = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Dashboard;
+export default withLiveMode(DemoDashboard, LiveDashboard);

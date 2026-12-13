@@ -3,6 +3,9 @@ import { FileText, AlertTriangle, Package, Wrench, DollarSign, ShieldCheck } fro
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveSummary from "@/live/pages/LiveSummary";
+import AppFooter from "@/components/AppFooter";
 
 interface RFPAnalysisResult {
   deadline: string;
@@ -24,7 +27,7 @@ interface SummaryLocationState {
   timestamp: string;
 }
 
-const Summary = () => {
+const DemoSummary = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const state = location.state as SummaryLocationState | null;
@@ -33,7 +36,7 @@ const Summary = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* RFP Header */}
           <div className="section-card">
@@ -62,7 +65,7 @@ const Summary = () => {
           <div className="grid lg:grid-cols-3 gap-6">
             {/* AI Summary */}
             <div className="lg:col-span-2 section-card">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="font-semibold">AI Summary</h2>
                 {state?.timestamp && (
                   <span className="text-xs text-muted-foreground">
@@ -152,11 +155,9 @@ const Summary = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        {state?.timestamp ? "Analysis powered by Google Gemini" : "Prototype: live tender scraping; analysis steps show sample outputs."}
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Summary;
+export default withLiveMode(DemoSummary, LiveSummary);

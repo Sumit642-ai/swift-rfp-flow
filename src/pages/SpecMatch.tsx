@@ -3,8 +3,11 @@ import { Check, AlertTriangle, ArrowLeft, DollarSign, ShieldCheck, FileText } fr
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveSpecMatch from "@/live/pages/LiveSpecMatch";
+import AppFooter from "@/components/AppFooter";
 
-const SpecMatch = () => {
+const DemoSpecMatch = () => {
   const navigate = useNavigate();
 
   const requirementsDisplay = [
@@ -17,7 +20,7 @@ const SpecMatch = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -29,7 +32,7 @@ const SpecMatch = () => {
 
           {/* Requirements Table */}
           <div className="section-card p-0 overflow-hidden">
-            <div className="p-4 border-b border-border bg-muted/30 flex items-center justify-between">
+            <div className="p-4 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-medium">Requirements Analysis</h2>
             </div>
             <div className="overflow-x-auto">
@@ -71,7 +74,7 @@ const SpecMatch = () => {
 
           {/* AI Notes */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <h2 className="font-medium">AI Notes</h2>
             </div>
             <div className="bg-muted/50 border border-border rounded-md p-4">
@@ -99,11 +102,9 @@ const SpecMatch = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default SpecMatch;
+export default withLiveMode(DemoSpecMatch, LiveSpecMatch);

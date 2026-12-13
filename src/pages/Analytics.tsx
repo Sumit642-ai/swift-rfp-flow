@@ -1,16 +1,19 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, Cell, Legend } from "recharts";
 import Header from "@/components/Header";
 import { analyticsData } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveAnalytics from "@/live/pages/LiveAnalytics";
+import AppFooter from "@/components/AppFooter";
 
-const Analytics = () => {
+const DemoAnalytics = () => {
   const responseTimeData = [
     { name: "Manual", value: analyticsData.responseTime.manual, label: analyticsData.responseTime.manualLabel },
-    { name: "RIFTO", value: analyticsData.responseTime.rifto, label: analyticsData.responseTime.riftoLabel },
+    { name: "Rifto", value: analyticsData.responseTime.rifto, label: analyticsData.responseTime.riftoLabel },
   ];
 
   const timeAllocationData = [
     { name: "Manual", lowValue: analyticsData.timeAllocation.manual.lowValue, highValue: analyticsData.timeAllocation.manual.highValue },
-    { name: "RIFTO", lowValue: analyticsData.timeAllocation.rifto.lowValue, highValue: analyticsData.timeAllocation.rifto.highValue },
+    { name: "Rifto", lowValue: analyticsData.timeAllocation.rifto.lowValue, highValue: analyticsData.timeAllocation.rifto.highValue },
   ];
 
   const winRateData = analyticsData.winRate;
@@ -18,7 +21,7 @@ const Analytics = () => {
   const roiData = [
     { metric: "Avg RFPs/year", value: analyticsData.roi.avgRfpsYear.toString() },
     { metric: "Team hours per RFP (manual)", value: analyticsData.roi.teamHoursManual.toString() },
-    { metric: "Team hours per RFP (RIFTO)", value: analyticsData.roi.teamHoursRifto.toString() },
+    { metric: "Team hours per RFP (Rifto)", value: analyticsData.roi.teamHoursRifto.toString() },
     { metric: "Hourly blended cost", value: `₹${analyticsData.roi.hourlyBlendedCost.toLocaleString("en-IN")}` },
     { metric: "Annual saving", value: analyticsData.roi.annualSaving },
   ];
@@ -27,7 +30,7 @@ const Analytics = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-7xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -101,7 +104,7 @@ const Analytics = () => {
                   </ResponsiveContainer>
                 </div>
                 <p className="text-xs text-muted-foreground mt-2 text-center">
-                  Manual: 80% low-value → RIFTO: 80% high-value
+                  Manual: 80% low-value → Rifto: 80% high-value
                 </p>
               </div>
 
@@ -171,11 +174,9 @@ const Analytics = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Analytics;
+export default withLiveMode(DemoAnalytics, LiveAnalytics);

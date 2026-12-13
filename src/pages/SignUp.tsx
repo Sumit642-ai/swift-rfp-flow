@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import Logo from "@/components/Logo";
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -64,7 +65,7 @@ const SignUp = () => {
       setIsLoading(false);
       toast({
         title: "Account Created!",
-        description: "Welcome to RIFTO. Setting up your company profile...",
+        description: "Welcome to Rifto. Setting up your company profile...",
       });
       setTimeout(() => navigate("/company-profile"), 1500);
     }, 1500);
@@ -76,9 +77,9 @@ const SignUp = () => {
         {/* Left Side - Branding */}
         <div className="hidden md:block space-y-6 p-8">
           <div className="space-y-4">
-            <h1 className="text-4xl font-bold tracking-tight">RIFTO</h1>
+            <Logo />
             <p className="text-xl text-muted-foreground">
-              Streamline your RFP process with AI-powered automation
+              Read every government tender. Bid on the right ones.
             </p>
           </div>
 
@@ -227,9 +228,7 @@ const SignUp = () => {
                   className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                 >
                   I agree to the{" "}
-                  <a href="#" className="text-primary hover:underline">
-                    terms and conditions
-                  </a>
+terms and conditions
                 </label>
               </div>
 

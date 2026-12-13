@@ -1,10 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import { Check, X, Upload, FileText, AlertTriangle, Users } from "lucide-react";
+import { Check, X, Upload, FileText, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveCompliance from "@/live/pages/LiveCompliance";
+import AppFooter from "@/components/AppFooter";
 
-const Compliance = () => {
+const DemoCompliance = () => {
   const navigate = useNavigate();
 
   const complianceItems = [
@@ -18,7 +21,7 @@ const Compliance = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -30,7 +33,7 @@ const Compliance = () => {
 
           {/* Compliance Checklist */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <h2 className="font-semibold">Document Verification</h2>
             </div>
             
@@ -59,7 +62,7 @@ const Compliance = () => {
                     <span className="font-medium">{item.label}</span>
                   </div>
                   {item.action && (
-                    <Button variant="outline" size="sm" disabled>
+                    <Button variant="outline" size="sm" onClick={() => navigate("/company-profile")}>
                       <Upload className="w-3.5 h-3.5 mr-1.5" />
                       {item.action}
                     </Button>
@@ -85,19 +88,13 @@ const Compliance = () => {
               <FileText className="w-4 h-4 mr-2" />
               Generate Final Proposal
             </Button>
-            <Button variant="outline" disabled>
-              <Users className="w-4 h-4 mr-2" />
-              Flag for SME Review
-            </Button>
           </div>
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Compliance;
+export default withLiveMode(DemoCompliance, LiveCompliance);

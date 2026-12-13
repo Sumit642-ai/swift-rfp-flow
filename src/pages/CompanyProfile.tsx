@@ -24,6 +24,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { withLiveMode } from "@/live/ui";
+import LiveCompanyProfile from "@/live/pages/LiveCompanyProfile";
 
 type Step = "core-identity" | "financial" | "technical" | "preferences" | "review";
 
@@ -59,7 +61,7 @@ interface FileInfo {
   size: string;
 }
 
-const CompanyProfile = () => {
+const DemoCompanyProfile = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState<Step>("core-identity");
@@ -270,7 +272,7 @@ const CompanyProfile = () => {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
             <Building2 className="w-6 h-6 text-primary" />
-            <h1 className="text-3xl font-bold">RIFTO Company Profile Setup</h1>
+            <h1 className="text-3xl font-bold">Company profile setup</h1>
           </div>
           <p className="text-muted-foreground">
             Complete your company information to unlock AI-powered RFP analysis
@@ -899,4 +901,4 @@ const CompanyProfile = () => {
   );
 };
 
-export default CompanyProfile;
+export default withLiveMode(DemoCompanyProfile, LiveCompanyProfile);

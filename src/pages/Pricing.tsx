@@ -1,10 +1,13 @@
 import { useNavigate } from "react-router-dom";
-import { DollarSign, TrendingUp, Shield, Download, ShieldCheck } from "lucide-react";
+import { DollarSign, TrendingUp, Shield, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData, formatCr } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LivePricing from "@/live/pages/LivePricing";
+import AppFooter from "@/components/AppFooter";
 
-const Pricing = () => {
+const DemoPricing = () => {
   const navigate = useNavigate();
   const { pricing } = rfpData;
 
@@ -12,7 +15,7 @@ const Pricing = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -24,7 +27,7 @@ const Pricing = () => {
 
           {/* Pricing Card */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <h2 className="font-semibold">Pricing Analysis</h2>
             </div>
             
@@ -64,7 +67,7 @@ const Pricing = () => {
 
           {/* Strategy Section */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <h2 className="font-semibold">Strategy Recommendations</h2>
             </div>
             
@@ -97,19 +100,13 @@ const Pricing = () => {
               <ShieldCheck className="w-4 h-4 mr-2" />
               Run Compliance Check
             </Button>
-            <Button variant="outline" disabled>
-              <Download className="w-4 h-4 mr-2" />
-              Download Pricing Sheet
-            </Button>
           </div>
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Pricing;
+export default withLiveMode(DemoPricing, LivePricing);
