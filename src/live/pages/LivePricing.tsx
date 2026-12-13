@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  computeFinalBid, estimatedCost, formatINR, updateWorkspace, useCurrentWorkspace, useLive, type PricingState,
+  computeFinalBid, estimatedCost, formatINR, updateWorkspace, useCatalog, useCurrentWorkspace, type PricingState,
 } from "../store";
 import { EmptyState, LiveShell, NoTender, TenderSubtitle } from "../ui";
 
@@ -17,7 +17,7 @@ const num = (v: string) => {
 const LivePricing = () => {
   const navigate = useNavigate();
   const ws = useCurrentWorkspace();
-  const catalog = useLive((s) => s.profile?.catalog ?? []);
+  const catalog = useCatalog();
 
   const pricedRows = useMemo(
     () => (ws?.specMatch?.rows ?? []).map((r, i) => ({ r, i, sku: catalog.find((s) => s.sku === r.matched_sku) })).filter((x) => x.sku),

@@ -134,6 +134,11 @@ export function useLive<T>(selector: (s: LiveState) => T): T {
 // ---- convenience -----------------------------------------------------------
 
 export const useAppMode = () => useLive((s) => s.mode);
+
+// Selectors must return a stable reference: a fresh [] on every call makes useSyncExternalStore
+// think the store changed each render, and React bails out with "Maximum update depth exceeded".
+const NO_CATALOG: CompanyProfile["catalog"] = [];
+export const useCatalog = () => useLive((s) => s.profile?.catalog ?? NO_CATALOG);
 export const setAppMode = (mode: AppMode) => update((s) => ({ ...s, mode }));
 
 export const useCurrentWorkspace = () => useLive((s) => (s.currentTenderId ? s.workspaces[s.currentTenderId] ?? null : null));

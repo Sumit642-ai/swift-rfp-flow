@@ -4,7 +4,7 @@ import { AlertTriangle, Check, DollarSign, FileSpreadsheet, FileText, RefreshCw,
 import { Button } from "@/components/ui/button";
 import type { SpecMatch } from "../../../shared/schemas";
 import { apiPost } from "../api";
-import { updateWorkspace, useCurrentWorkspace, useLive } from "../store";
+import { updateWorkspace, useCatalog, useCurrentWorkspace } from "../store";
 import { EmptyState, ErrorCard, LiveShell, LoadingCard, NoTender, TenderSubtitle, useAsyncStep } from "../ui";
 
 const statusStyle = {
@@ -16,7 +16,7 @@ const statusStyle = {
 const LiveSpecMatch = () => {
   const navigate = useNavigate();
   const ws = useCurrentWorkspace();
-  const catalog = useLive((s) => s.profile?.catalog ?? []);
+  const catalog = useCatalog();
   const autoRan = useRef(false);
 
   const step = useAsyncStep(
@@ -68,7 +68,7 @@ const LiveSpecMatch = () => {
         <EmptyState
           icon={FileSpreadsheet}
           title="Upload your SKU catalog"
-          body="Spec-match compares the tender's technical specs with your products. Upload a CSV (sku, name, specs, unit_cost) in Company Profile."
+          body="Spec-match compares the tender's technical specs with your products. In Company Profile, upload a CSV (sku, name, specs, unit_cost), or click Load sample company to try it with the sample catalog."
           action={<Button variant="cta" onClick={() => navigate("/company-profile")}>Open Company Profile</Button>}
         />
       </LiveShell>
