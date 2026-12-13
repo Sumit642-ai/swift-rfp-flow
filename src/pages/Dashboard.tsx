@@ -3,8 +3,11 @@ import { Upload, Search, FileText, Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpList } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveDashboard from "@/live/pages/LiveDashboard";
+import AppFooter from "@/components/AppFooter";
 
-const Dashboard = () => {
+const DemoDashboard = () => {
   const navigate = useNavigate();
 
   const getRelevanceStyle = (label: string) => {
@@ -116,11 +119,9 @@ const Dashboard = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Dashboard;
+export default withLiveMode(DemoDashboard, LiveDashboard);

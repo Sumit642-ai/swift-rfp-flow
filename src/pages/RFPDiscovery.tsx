@@ -6,6 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/Header";
+import { withLiveMode } from "@/live/ui";
+import LiveDiscovery from "@/live/pages/LiveDiscovery";
 
 interface RFPData {
   id: string;
@@ -17,7 +19,7 @@ interface RFPData {
   relevance_label: "High" | "Medium" | "Low";
 }
 
-const RFPDiscovery = () => {
+const DemoRFPDiscovery = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [rfpData, setRfpData] = useState<RFPData[]>([]);
@@ -332,4 +334,4 @@ const RFPDiscovery = () => {
   );
 };
 
-export default RFPDiscovery;
+export default withLiveMode(DemoRFPDiscovery, LiveDiscovery);

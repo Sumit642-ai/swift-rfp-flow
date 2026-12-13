@@ -3,8 +3,11 @@ import { Check, X, Upload, FileText, AlertTriangle, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveCompliance from "@/live/pages/LiveCompliance";
+import AppFooter from "@/components/AppFooter";
 
-const Compliance = () => {
+const DemoCompliance = () => {
   const navigate = useNavigate();
 
   const complianceItems = [
@@ -93,11 +96,9 @@ const Compliance = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Compliance;
+export default withLiveMode(DemoCompliance, LiveCompliance);

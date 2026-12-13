@@ -5,8 +5,11 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData, bidder, formatCr } from "@/data/mockData";
 import { downloadProposalPdf } from "@/lib/proposalPdf";
+import { withLiveMode } from "@/live/ui";
+import LiveProposal from "@/live/pages/LiveProposal";
+import AppFooter from "@/components/AppFooter";
 
-const Proposal = () => {
+const DemoProposal = () => {
   const navigate = useNavigate();
   const [expandedSection, setExpandedSection] = useState("executive");
   const [feedback, setFeedback] = useState<"won" | "lost" | null>(null);
@@ -150,11 +153,9 @@ const Proposal = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Proposal;
+export default withLiveMode(DemoProposal, LiveProposal);

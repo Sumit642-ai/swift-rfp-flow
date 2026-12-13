@@ -1,0 +1,26 @@
+sku,name,specs,unit_cost
+WR-PT26-TP-WH,26 AWG PTFE twisted pair hook-up wire,"26 AWG (19/38) silver-plated copper, PTFE insulation, 2-core twisted pair, 600 V, -65 to +200 °C, MIL-W-16878/4 type E, per metre",68
+WR-PT26-3C-WH,26 AWG PTFE 3-core twisted wire,"26 AWG (19/38) silver-plated copper, PTFE insulation, 3 cores twisted, 600 V, -65 to +200 °C, per metre",96
+WR-PT26-RD,26 AWG PTFE single-core wire - red,"26 AWG (19/38) silver-plated copper, PTFE insulation, red, 600 V, -65 to +200 °C, MIL-W-16878/4, per metre",29
+WR-PT26-BK,26 AWG PTFE single-core wire - black,"26 AWG (19/38) silver-plated copper, PTFE insulation, black, 600 V, -65 to +200 °C, MIL-W-16878/4, per metre",29
+WR-ET24-RD,24 AWG ETFE single-core wire - red,"24 AWG (19/36) tin-plated copper, ETFE insulation, red, 600 V, -65 to +150 °C, MIL-W-22759/16, per metre",34
+WR-ET22-TP,22 AWG ETFE twisted pair,"22 AWG (19/34) tin-plated copper, ETFE insulation, twisted pair, 600 V, -65 to +150 °C, per metre",58
+WR-PVC-1.5-RD,1.5 sq mm FR PVC house wire - red,"1.5 mm² multi-strand annealed copper, FR PVC insulation, 1100 V, IS 694, 90 m coil, per metre",14
+WR-PVC-2.5-BK,2.5 sq mm FR PVC house wire - black,"2.5 mm² multi-strand annealed copper, FR PVC insulation, 1100 V, IS 694, per metre",22
+CB-XLPE-4C16,4C x 16 sq mm XLPE armoured cable,"4 core 16 mm² aluminium, XLPE insulated, GI strip armoured, 1.1 kV, IS 7098 Part 1, per metre",310
+CB-XLPE-3.5C95,3.5C x 95 sq mm XLPE armoured cable,"3.5 core 95 mm² aluminium, XLPE insulated, GI strip armoured, 1.1 kV, IS 7098 Part 1, per metre",820
+CB-CTL-12C1.5,12C x 1.5 sq mm control cable,"12 core 1.5 mm² copper, PVC insulated, armoured, 1.1 kV, IS 1554, per metre",265
+CB-RG316,RG316 coaxial cable,"50 ohm, silver-plated copper-clad steel centre, PTFE dielectric, FEP jacket, up to 3 GHz, -55 to +200 °C, per metre",145
+CN-SMA-M-RG316,SMA male crimp connector for RG316,"Gold-plated brass body, PTFE dielectric, 50 ohm, DC-6 GHz, crimp type",210
+DT-100-11,100 kVA distribution transformer,"11 kV / 433 V, 3-phase, oil-immersed, ONAN, CRGO core, IS 1180 Level-2, Dyn11, copper winding",345000
+DT-250-11,250 kVA distribution transformer,"11 kV / 433 V, 3-phase, oil-immersed, ONAN, CRGO core, IS 1180 Level-2, Dyn11, copper winding",612000
+SG-VCB-11-630,11 kV indoor VCB panel,"11 kV, 630 A, 26.3 kA for 3 s, vacuum circuit breaker with numerical relay, IS/IEC 62271-100",485000
+SG-ACB-1600,1600 A air circuit breaker,"4-pole, 1600 A, 50 kA, draw-out, microprocessor release, IEC 60947-2",168000
+MCB-C32-4P,32 A MCB C-curve 4-pole,"4-pole, 32 A, C-curve, 10 kA, IS/IEC 60898-1",1450
+MCCB-250-3P,250 A MCCB 3-pole,"3-pole, 250 A, 36 kA, thermal-magnetic, IEC 60947-2",9800
+DB-12W-TPN,12-way TPN distribution board,"12-way TPN, double door, IP43, CRCA sheet steel, powder coated, IS/IEC 61439-3",6400
+LED-SL-90,90 W LED street light,"90 W, 130 lm/W, IP66, IK08, 5000 K, surge 10 kV, BIS registered, 5-year warranty",5200
+LED-HB-150,150 W LED high-bay,"150 W, 140 lm/W, IP65, 5000 K, aluminium housing, BIS registered",7400
+EA-CU-3M,Copper bonded earthing electrode 3 m,"17.2 mm dia, 250 micron copper bonded steel rod, 3 m, UL 467, with backfill compound",3900
+PS-24V-10A,24 V 10 A DIN-rail power supply,"Input 85-264 VAC, output 24 VDC 10 A, efficiency 93%, IEC 62368-1",4300
+HS-PO-6.4,Polyolefin heat-shrink sleeve 6.4 mm,"6.4 mm (1/4 in) 2:1 shrink ratio, flame retardant polyolefin, -55 to +135 °C, per metre",18

@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { Home, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ModeToggle from "@/components/ModeToggle";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -32,6 +33,7 @@ const Header = () => {
         </span>
       </div>
       <div className="flex items-center gap-2">
+        <ModeToggle />
         <Button
           variant="ghost"
           size="sm"

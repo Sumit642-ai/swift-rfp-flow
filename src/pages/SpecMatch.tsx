@@ -3,8 +3,11 @@ import { Check, AlertTriangle, ArrowLeft, DollarSign, ShieldCheck, FileText } fr
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveSpecMatch from "@/live/pages/LiveSpecMatch";
+import AppFooter from "@/components/AppFooter";
 
-const SpecMatch = () => {
+const DemoSpecMatch = () => {
   const navigate = useNavigate();
 
   const requirementsDisplay = [
@@ -99,11 +102,9 @@ const SpecMatch = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default SpecMatch;
+export default withLiveMode(DemoSpecMatch, LiveSpecMatch);

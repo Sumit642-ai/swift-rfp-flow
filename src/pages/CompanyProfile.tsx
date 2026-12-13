@@ -24,6 +24,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { withLiveMode } from "@/live/ui";
+import LiveCompanyProfile from "@/live/pages/LiveCompanyProfile";
 
 type Step = "core-identity" | "financial" | "technical" | "preferences" | "review";
 
@@ -59,7 +61,7 @@ interface FileInfo {
   size: string;
 }
 
-const CompanyProfile = () => {
+const DemoCompanyProfile = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState<Step>("core-identity");
@@ -899,4 +901,4 @@ const CompanyProfile = () => {
   );
 };
 
-export default CompanyProfile;
+export default withLiveMode(DemoCompanyProfile, LiveCompanyProfile);

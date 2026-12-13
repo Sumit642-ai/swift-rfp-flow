@@ -1,8 +1,11 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, Cell, Legend } from "recharts";
 import Header from "@/components/Header";
 import { analyticsData } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LiveAnalytics from "@/live/pages/LiveAnalytics";
+import AppFooter from "@/components/AppFooter";
 
-const Analytics = () => {
+const DemoAnalytics = () => {
   const responseTimeData = [
     { name: "Manual", value: analyticsData.responseTime.manual, label: analyticsData.responseTime.manualLabel },
     { name: "RIFTO", value: analyticsData.responseTime.rifto, label: analyticsData.responseTime.riftoLabel },
@@ -171,11 +174,9 @@ const Analytics = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Analytics;
+export default withLiveMode(DemoAnalytics, LiveAnalytics);

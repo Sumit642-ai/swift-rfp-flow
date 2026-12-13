@@ -3,8 +3,11 @@ import { DollarSign, TrendingUp, Shield, Download, ShieldCheck } from "lucide-re
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData, formatCr } from "@/data/mockData";
+import { withLiveMode } from "@/live/ui";
+import LivePricing from "@/live/pages/LivePricing";
+import AppFooter from "@/components/AppFooter";
 
-const Pricing = () => {
+const DemoPricing = () => {
   const navigate = useNavigate();
   const { pricing } = rfpData;
 
@@ -105,11 +108,9 @@ const Pricing = () => {
         </div>
       </main>
 
-      <footer className="p-4 text-center text-xs text-muted-foreground border-t border-border">
-        Prototype: live tender scraping; analysis steps show sample outputs.
-      </footer>
+      <AppFooter />
     </div>
   );
 };
 
-export default Pricing;
+export default withLiveMode(DemoPricing, LivePricing);
