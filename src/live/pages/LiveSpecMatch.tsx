@@ -98,7 +98,7 @@ const LiveSpecMatch = () => {
       {sm && (
         <>
           <div className="section-card p-0 overflow-hidden">
-            <div className="p-4 border-b border-border bg-muted/30 flex items-center justify-between">
+            <div className="p-4 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-medium">Requirements Analysis</h2>
               {counts && (
                 <span className="text-xs text-muted-foreground">

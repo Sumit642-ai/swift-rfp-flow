@@ -26,3 +26,4 @@ dist-ssr
 # LLM cache: commit .llm-cache/*.json for instant demos; ignore temp files
 .llm-cache/*.tmp
 .env*.local
+.vercel

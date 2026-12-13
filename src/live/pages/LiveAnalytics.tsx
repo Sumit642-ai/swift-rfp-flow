@@ -40,7 +40,7 @@ const LiveAnalytics = () => {
   const roiRows = [
     { metric: "Avg RFPs/year", value: String(roi.avgRfpsYear) },
     { metric: "Team hours per RFP (manual)", value: String(roi.teamHoursManual) },
-    { metric: "Team hours per RFP (RIFTO)", value: String(roi.teamHoursRifto) },
+    { metric: "Team hours per RFP (Rifto)", value: String(roi.teamHoursRifto) },
     { metric: "Hourly blended cost", value: `₹${roi.hourlyBlendedCost.toLocaleString("en-IN")}` },
     { metric: "Annual saving", value: roi.annualSaving },
   ];
@@ -96,7 +96,7 @@ const LiveAnalytics = () => {
         </div>
 
         <div className="section-card h-fit">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="font-semibold">ROI Summary</h2>
             <span className="px-2 py-0.5 rounded text-xs font-semibold bg-warning/10 text-warning border border-warning/20">Illustrative</span>
           </div>

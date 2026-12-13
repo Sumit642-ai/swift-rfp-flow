@@ -1,7 +1,5 @@
-import Login from "./Login";
+import Landing from "./Landing";
 
-const Index = () => {
-  return <Login />;
-};
+const Index = () => <Landing />;
 
 export default Index;

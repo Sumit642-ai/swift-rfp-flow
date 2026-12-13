@@ -7,17 +7,21 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: { DEFAULT: "1rem", sm: "1.5rem", lg: "2rem" },
       screens: {
         "2xl": "1400px",
       },
     },
     extend: {
       fontFamily: {
-        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
-        mono: ['IBM Plex Mono', 'monospace'],
+        sans: ['"Public Sans"', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
+        ink: { DEFAULT: "#0B0F17", 900: "#0B0F17", 800: "#121826", 700: "#1B2333", 600: "#2A3447" },
+        paper: { DEFAULT: "#F4F6FA", shade: "#E3E8F0", edge: "#C9D1DE" },
+        cobalt: { DEFAULT: "#2747E8", light: "#5C78FF", dark: "#1B33B0" },
         border: "hsl(var(--border))",
         "border-subtle": "hsl(var(--border-subtle))",
         "border-strong": "hsl(var(--border-strong))",

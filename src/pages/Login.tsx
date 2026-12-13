@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Building2, Shield, Zap, Clock, Mail, Lock, ArrowRight } from "lucide-react";
+import { Building2, Zap, Clock, Mail, Lock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
+import Logo from "@/components/Logo";
 import { loginKpis } from "@/data/mockData";
 
 const Login = () => {
@@ -49,7 +50,7 @@ const Login = () => {
       setIsLoading(false);
       toast({
         title: "Login Successful",
-        description: "Welcome back to RIFTO!",
+        description: "Welcome back to Rifto.",
       });
       setTimeout(() => navigate("/dashboard"), 1000);
     }, 1500);
@@ -62,8 +63,7 @@ const Login = () => {
         <Card className="w-full max-w-md mx-auto">
           <CardHeader className="space-y-1">
             <div className="flex items-center gap-2 mb-2">
-              <Shield className="w-6 h-6 text-primary" />
-              <h1 className="text-2xl font-bold">RIFTO</h1>
+              <Logo />
             </div>
             <CardTitle className="text-2xl">Welcome back</CardTitle>
             <CardDescription>
@@ -92,9 +92,18 @@ const Login = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
-                  <a href="#" className="text-sm text-primary hover:underline">
+                  <button
+                    type="button"
+                    className="text-sm text-primary hover:underline"
+                    onClick={() =>
+                      toast({
+                        title: "Password reset isn't available yet",
+                        description: "Accounts are not enabled in this MVP. Use Continue as Demo to explore.",
+                      })
+                    }
+                  >
                     Forgot password?
-                  </a>
+                  </button>
                 </div>
                 <div className="relative">
                   <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
@@ -146,16 +155,6 @@ const Login = () => {
                   </span>
                 </div>
               </div>
-
-              <Button 
-                type="button" 
-                variant="outline" 
-                className="w-full"
-                disabled
-              >
-                <Shield className="w-4 h-4 mr-2" />
-                SSO Login
-              </Button>
 
               <Button 
                 type="button" 
@@ -224,7 +223,7 @@ const Login = () => {
           </div>
 
           <p className="text-xs text-muted-foreground pt-4 border-t border-border">
-            Demo mode uses hard-coded mock data for demonstration purposes.
+            These figures are sample data. Switch to Live mode inside the app to work on real tenders.
           </p>
         </div>
       </div>

@@ -154,7 +154,7 @@ const LiveProposal = () => {
         </div>
 
         <div className="lg:col-span-2 section-card">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="font-semibold">{current.label}</h2>
             {current.field && proposal && <span className="text-xs text-muted-foreground">Editable · saved automatically</span>}
           </div>

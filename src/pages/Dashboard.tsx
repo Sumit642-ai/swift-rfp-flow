@@ -27,18 +27,18 @@ const DemoDashboard = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-semibold">RFP Discovery & Upload</h1>
+              <h1 className="text-2xl font-semibold">Bid desk</h1>
               <p className="text-sm text-muted-foreground mt-1">
                 Upload new RFPs or scan public procurement portals
               </p>
             </div>
-            <div className="flex gap-3">
-              <Button variant="outline" disabled>
+            <div className="flex flex-wrap gap-3">
+              <Button variant="outline" onClick={() => navigate("/rfp-discovery")}>
                 <Upload className="w-4 h-4 mr-2" />
                 Upload RFP
               </Button>

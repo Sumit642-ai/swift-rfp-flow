@@ -20,7 +20,7 @@ const DemoSpecMatch = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -32,7 +32,7 @@ const DemoSpecMatch = () => {
 
           {/* Requirements Table */}
           <div className="section-card p-0 overflow-hidden">
-            <div className="p-4 border-b border-border bg-muted/30 flex items-center justify-between">
+            <div className="p-4 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-medium">Requirements Analysis</h2>
             </div>
             <div className="overflow-x-auto">
@@ -74,7 +74,7 @@ const DemoSpecMatch = () => {
 
           {/* AI Notes */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
               <h2 className="font-medium">AI Notes</h2>
             </div>
             <div className="bg-muted/50 border border-border rounded-md p-4">

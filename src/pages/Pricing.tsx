@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { DollarSign, TrendingUp, Shield, Download, ShieldCheck } from "lucide-react";
+import { DollarSign, TrendingUp, Shield, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData, formatCr } from "@/data/mockData";
@@ -15,7 +15,7 @@ const DemoPricing = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -27,7 +27,7 @@ const DemoPricing = () => {
 
           {/* Pricing Card */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <h2 className="font-semibold">Pricing Analysis</h2>
             </div>
             
@@ -67,7 +67,7 @@ const DemoPricing = () => {
 
           {/* Strategy Section */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <h2 className="font-semibold">Strategy Recommendations</h2>
             </div>
             
@@ -99,10 +99,6 @@ const DemoPricing = () => {
             <Button variant="cta" onClick={() => navigate("/compliance")}>
               <ShieldCheck className="w-4 h-4 mr-2" />
               Run Compliance Check
-            </Button>
-            <Button variant="outline" disabled>
-              <Download className="w-4 h-4 mr-2" />
-              Download Pricing Sheet
             </Button>
           </div>
         </div>

@@ -36,7 +36,7 @@ const DemoSummary = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* RFP Header */}
           <div className="section-card">
@@ -65,7 +65,7 @@ const DemoSummary = () => {
           <div className="grid lg:grid-cols-3 gap-6">
             {/* AI Summary */}
             <div className="lg:col-span-2 section-card">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <h2 className="font-semibold">AI Summary</h2>
                 {state?.timestamp && (
                   <span className="text-xs text-muted-foreground">

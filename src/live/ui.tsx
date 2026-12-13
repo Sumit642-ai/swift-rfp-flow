@@ -18,7 +18,7 @@ export function LiveShell({ children, wide = false }: { children: ReactNode; wid
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className={`${wide ? "max-w-7xl" : "max-w-6xl"} mx-auto space-y-6`}>{children}</div>
       </main>
       <AppFooter />

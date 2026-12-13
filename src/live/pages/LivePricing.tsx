@@ -74,7 +74,7 @@ const LivePricing = () => {
       {header}
 
       <div className="section-card">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <h2 className="font-semibold">Pricing Analysis</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
@@ -121,7 +121,7 @@ const LivePricing = () => {
       </div>
 
       <div className="section-card p-0 overflow-hidden">
-        <div className="p-4 border-b border-border bg-muted/30 flex items-center justify-between">
+        <div className="p-4 border-b border-border bg-muted/30 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-medium">Cost build-up (editable)</h2>
           {unpriced > 0 && <span className="text-xs text-warning">{unpriced} requirement(s) have no matched SKU and are not priced</span>}
         </div>

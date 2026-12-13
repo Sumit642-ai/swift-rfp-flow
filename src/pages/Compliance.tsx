@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Check, X, Upload, FileText, AlertTriangle, Users } from "lucide-react";
+import { Check, X, Upload, FileText, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import { rfpData } from "@/data/mockData";
@@ -21,7 +21,7 @@ const DemoCompliance = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       
-      <main className="flex-1 p-6 animate-fade-in">
+      <main className="app-main">
         <div className="max-w-6xl mx-auto space-y-6">
           {/* Page Header */}
           <div>
@@ -33,7 +33,7 @@ const DemoCompliance = () => {
 
           {/* Compliance Checklist */}
           <div className="section-card">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <h2 className="font-semibold">Document Verification</h2>
             </div>
             
@@ -62,7 +62,7 @@ const DemoCompliance = () => {
                     <span className="font-medium">{item.label}</span>
                   </div>
                   {item.action && (
-                    <Button variant="outline" size="sm" disabled>
+                    <Button variant="outline" size="sm" onClick={() => navigate("/company-profile")}>
                       <Upload className="w-3.5 h-3.5 mr-1.5" />
                       {item.action}
                     </Button>
@@ -87,10 +87,6 @@ const DemoCompliance = () => {
             <Button variant="cta" onClick={() => navigate("/proposal")}>
               <FileText className="w-4 h-4 mr-2" />
               Generate Final Proposal
-            </Button>
-            <Button variant="outline" disabled>
-              <Users className="w-4 h-4 mr-2" />
-              Flag for SME Review
             </Button>
           </div>
         </div>

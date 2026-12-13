@@ -272,7 +272,7 @@ const DemoCompanyProfile = () => {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-4">
             <Building2 className="w-6 h-6 text-primary" />
-            <h1 className="text-3xl font-bold">RIFTO Company Profile Setup</h1>
+            <h1 className="text-3xl font-bold">Company profile setup</h1>
           </div>
           <p className="text-muted-foreground">
             Complete your company information to unlock AI-powered RFP analysis
